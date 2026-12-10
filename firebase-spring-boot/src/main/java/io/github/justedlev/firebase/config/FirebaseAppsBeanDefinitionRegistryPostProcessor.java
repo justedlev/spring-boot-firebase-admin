@@ -6,6 +6,7 @@ import io.github.justedlev.firebase.FirebaseProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
@@ -46,9 +47,10 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor implements BeanDefi
                 .filter(Predicate.not(entry -> DEFAULT_APP_NAME.equals(entry.getKey())))
                 .forEach(entry -> {
                     var beanDefinition = BeanDefinitionBuilder.genericBeanDefinition(
-                            FirebaseApp.class,
-                            firebaseAppSupplier(entry.getValue())
+                            FirebaseAppFactoryBean.class,
+                            firebaseAppFactoryBeanSupplier(entry.getValue())
                     ).getBeanDefinition();
+                    beanDefinition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, FirebaseApp.class);
                     registry.registerBeanDefinition(
                             entry.getKey() + BEAN_NAME_SUFFIX,
                             beanDefinition
@@ -56,8 +58,8 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor implements BeanDefi
                 });
     }
 
-    private Supplier<FirebaseApp> firebaseAppSupplier(FirebaseProperties props) {
-        return () -> FirebaseApp.initializeApp(optionsFactory.create(props), props.getName());
+    private Supplier<FirebaseAppFactoryBean> firebaseAppFactoryBeanSupplier(FirebaseProperties props) {
+        return () -> new FirebaseAppFactoryBean(props.getName(), props, () -> optionsFactory.create(props));
     }
 
     @Override
