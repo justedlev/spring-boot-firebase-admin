@@ -13,6 +13,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
+import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
@@ -67,9 +68,10 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
     private void registerApp(BeanDefinitionRegistry registry, String appKey, FirebaseProperties props) {
         var appBeanName = appKey + BEAN_NAME_SUFFIX;
         var appDefinition = BeanDefinitionBuilder.genericBeanDefinition(
-                FirebaseApp.class,
-                firebaseAppSupplier(appKey, props)
-        ).setDestroyMethodName("delete").getBeanDefinition();
+                FirebaseAppFactoryBean.class,
+                firebaseAppFactoryBeanSupplier(appKey, props)
+        ).getBeanDefinition();
+        appDefinition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, FirebaseApp.class);
         registry.registerBeanDefinition(appBeanName, appDefinition);
 
         if (props.getAuth().isEnabled()) {
@@ -98,14 +100,12 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
         registry.registerBeanDefinition(appKey + type.getSimpleName(), definition);
     }
 
-    private Supplier<FirebaseApp> firebaseAppSupplier(String appKey, FirebaseProperties props) {
+    private Supplier<FirebaseAppFactoryBean> firebaseAppFactoryBeanSupplier(String appKey, FirebaseProperties props) {
         // Fall back to the map key as the Firebase app name when the user did not set an
         // explicit name; otherwise every unnamed app would inherit FirebaseApp.DEFAULT_APP_NAME
         // and collide on FirebaseApp.initializeApp.
         var name = FirebaseApp.DEFAULT_APP_NAME.equals(props.getName()) ? appKey : props.getName();
-        return () -> {
-            var optionsFactory = beanFactory.getBean(FirebaseOptionsFactory.class);
-            return FirebaseApp.initializeApp(optionsFactory.create(props), name);
-        };
+        return () -> new FirebaseAppFactoryBean(name, props,
+                () -> beanFactory.getBean(FirebaseOptionsFactory.class).create(props));
     }
 }
