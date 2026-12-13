@@ -121,6 +121,10 @@ public AnalyticsService(@Qualifier("analyticsFirestore") Firestore firestore) { 
 
 The `default` app's beans are `@Primary`, so they are injected when no qualifier is given.
 
+Firebase app names are global to the JVM. Application contexts that are open at the same time, such as cached test
+contexts, share an app when they configure it with the same properties, and the app is deleted when the last of them
+closes. Configuring the same app name with different properties in two open contexts fails at startup.
+
 ### 📚 Configuration Reference
 
 > [!NOTE]
