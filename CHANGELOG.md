@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [3.0.3](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.2...v3.0.3) (2026-12-13)
+
+
+### 🐛 Bug Fixes
+
+* share FirebaseApp between open application contexts ([e9ee7a0](https://github.com/justedlev/spring-boot-firebase-admin/commit/e9ee7a05bc9851065ccf9ec7180bae0a75991317))
+* share FirebaseApp between open application contexts ([c771998](https://github.com/justedlev/spring-boot-firebase-admin/commit/c771998cae98b48cfb814c16557972db5a5049f9)), closes [#111](https://github.com/justedlev/spring-boot-firebase-admin/issues/111)
+* skip default app database and storage beans for blank url or bucket ([d7a5eec](https://github.com/justedlev/spring-boot-firebase-admin/commit/d7a5eec7904fc181582e1c6f526947f78bc35f0e))
+* skip default app database and storage beans for blank url or bucket ([6bc36af](https://github.com/justedlev/spring-boot-firebase-admin/commit/6bc36afe520ca08a4a91d3a349c2434c1d9a613f)), closes [#112](https://github.com/justedlev/spring-boot-firebase-admin/issues/112)
+
 ## [3.0.2](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.1...v3.0.2) (2026-10-24)
 
 
