@@ -19,7 +19,6 @@ import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
@@ -63,7 +62,7 @@ public class FirebaseAutoConfiguration {
     @Bean
     @ConditionalOnBean(name = "defaultFirebaseApp")
     @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.db", value = "enabled", matchIfMissing = true)
-    @ConditionalOnProperty(prefix = PREFIX, value = "apps.default.db.url")
+    @ConditionalOnDefaultFirebaseAppText("db.url")
     public FirebaseDatabase defaultFirebaseDatabase(FirebaseApp firebaseApp) {
         return FirebaseDatabase.getInstance(firebaseApp);
     }
@@ -85,7 +84,7 @@ public class FirebaseAutoConfiguration {
     @Bean
     @ConditionalOnBean(name = "defaultFirebaseApp")
     @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.storage", value = "enabled", matchIfMissing = true)
-    @ConditionalOnProperty(prefix = PREFIX, value = "apps.default.storage.bucket")
+    @ConditionalOnDefaultFirebaseAppText("storage.bucket")
     public StorageClient defaultStorageClient(FirebaseApp firebaseApp) {
         return StorageClient.getInstance(firebaseApp);
     }

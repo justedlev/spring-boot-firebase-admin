@@ -222,4 +222,21 @@ class FirebaseAutoConfigurationTest {
 
         assertThat(FirebaseApp.getApps()).isEmpty();
     }
+
+    @Test
+    void whenDatabaseUrlAndBucketBlank_thenNoDatabaseOrStorageBean() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.default.db.url=",
+                        "firebase.apps.default.storage.bucket= "
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    assertThat(context).doesNotHaveBean(FirebaseDatabase.class);
+                    assertThat(context).doesNotHaveBean(StorageClient.class);
+                });
+    }
 }
