@@ -13,6 +13,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.core.NestedExceptionUtils;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -122,5 +123,72 @@ class FirebaseAutoConfigurationTest {
                     assertThat(context).hasSingleBean(FirebaseApp.class);
                     assertThat(context).hasSingleBean(FirebaseMessaging.class);
                 });
+    }
+
+    @Test
+    void whenContextClosed_thenFirebaseAppsDeleted() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.app1.name=app1",
+                        "firebase.apps.app1.project-id=app1-project"
+                )
+                .run(context -> assertThat(FirebaseApp.getApps()).hasSize(2));
+
+        assertThat(FirebaseApp.getApps()).isEmpty();
+    }
+
+    @Test
+    void whenContextRestarted_thenFirebaseAppsReinitialized() {
+        var runner = new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues("firebase.apps.default.project-id=default-project");
+
+        runner.run(context -> assertThat(context).hasNotFailed());
+        runner.run(context -> assertThat(context).hasNotFailed());
+    }
+
+    @Test
+    void whenTwoContextsOpenWithSameProperties_thenAppsSharedUntilLastCloses() {
+        var runner = new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.app1.name=app1",
+                        "firebase.apps.app1.project-id=app1-project"
+                );
+
+        runner.run(first -> {
+            runner.run(second -> {
+                assertThat(second).hasNotFailed();
+                assertThat(second.getBean("defaultFirebaseApp")).isSameAs(first.getBean("defaultFirebaseApp"));
+                assertThat(second.getBean("app1FirebaseApp")).isSameAs(first.getBean("app1FirebaseApp"));
+            });
+            // the first context still uses the apps after the second one closed
+            assertThat(FirebaseApp.getApps()).hasSize(2);
+        });
+
+        assertThat(FirebaseApp.getApps()).isEmpty();
+    }
+
+    @Test
+    void whenTwoContextsOpenWithDifferentProperties_thenSecondFails() {
+        var runner = new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class);
+
+        runner.withPropertyValues("firebase.apps.default.project-id=first-project").run(first ->
+                runner.withPropertyValues("firebase.apps.default.project-id=second-project").run(second -> {
+                    assertThat(second).hasFailed();
+                    assertThat(NestedExceptionUtils.getMostSpecificCause(second.getStartupFailure()))
+                            .hasMessageContaining("[DEFAULT]")
+                            .hasMessageContaining("different properties");
+                }));
+
+        assertThat(FirebaseApp.getApps()).isEmpty();
     }
 }

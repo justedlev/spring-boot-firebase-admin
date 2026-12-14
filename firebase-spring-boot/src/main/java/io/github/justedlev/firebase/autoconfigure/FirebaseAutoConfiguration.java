@@ -11,6 +11,7 @@ import io.github.justedlev.firebase.DefaultFirebaseCredentialsFactory;
 import io.github.justedlev.firebase.DefaultFirebaseOptionsFactory;
 import io.github.justedlev.firebase.FirebaseCredentialsFactory;
 import io.github.justedlev.firebase.FirebaseOptionsFactory;
+import io.github.justedlev.firebase.config.FirebaseAppFactoryBean;
 import io.github.justedlev.firebase.config.FirebaseAppsBeanDefinitionRegistryPostProcessor;
 import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
@@ -50,11 +51,11 @@ public class FirebaseAutoConfiguration {
 
     @Bean
     @Primary
-    @ConditionalOnMissingBean
-    public FirebaseApp defaultFirebaseApp(FirebaseOptionsFactory optionsFactory, FirebaseConfigurationProperties properties) {
+    @ConditionalOnMissingBean(FirebaseApp.class)
+    public FirebaseAppFactoryBean defaultFirebaseApp(FirebaseOptionsFactory optionsFactory,
+                                                     FirebaseConfigurationProperties properties) {
         var props = properties.getDefaultApp();
-        var options = optionsFactory.create(props);
-        return FirebaseApp.initializeApp(options, props.getName());
+        return new FirebaseAppFactoryBean(props.getName(), props, () -> optionsFactory.create(props));
     }
 
     @Bean
