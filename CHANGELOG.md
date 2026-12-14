@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [1.0.3](https://github.com/justedlev/spring-boot-firebase-admin/compare/v1.0.2...v1.0.3) (2026-12-14)
+
+
+### 🐛 Bug Fixes
+
+* share FirebaseApp between open application contexts ([3b040fd](https://github.com/justedlev/spring-boot-firebase-admin/commit/3b040fd4221eca5406a2fcdec60823f3506eb4ea))
+* share FirebaseApp between open application contexts (1.x) ([57dae24](https://github.com/justedlev/spring-boot-firebase-admin/commit/57dae246c03168d31b92a0175b3c1831edd18584))
+
 ## [1.0.2](https://github.com/justedlev/spring-boot-firebase-admin/compare/v1.0.1...v1.0.2) (2026-10-24)
 
 
