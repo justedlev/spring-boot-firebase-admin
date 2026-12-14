@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [2.0.4](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.3...v2.0.4) (2026-12-14)
+
+
+### 🐛 Bug Fixes
+
+* skip default app database and storage beans for blank url or bucket ([291f263](https://github.com/justedlev/spring-boot-firebase-admin/commit/291f263c7a8a1c6ead38b9bccdc9445f75422e5e))
+* skip default app database and storage beans for blank url or bucket (2.x) ([ec972ee](https://github.com/justedlev/spring-boot-firebase-admin/commit/ec972eedc1af003748d14d0fe9f50ca040252f72))
+
 ## [2.0.3](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.2...v2.0.3) (2026-10-24)
 
 
