@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [2.0.6](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.5...v2.0.6) (2026-12-16)
+
+
+### 🐛 Bug Fixes
+
+* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 ([5318801](https://github.com/justedlev/spring-boot-firebase-admin/commit/53188013ea2d16313588ff7cca8b9a187dc57501)), closes [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
+* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 (2.x) ([b3dac40](https://github.com/justedlev/spring-boot-firebase-admin/commit/b3dac4065ded4511afa55ac177f9368ffb8fd0b1))
+
 ## [2.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.4...v2.0.5) (2026-12-14)
 
 
