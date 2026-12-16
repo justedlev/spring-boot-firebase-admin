@@ -23,11 +23,17 @@ defaults, and flexible credential management.
 | 0.x.x                                                                                                 | 3.5.x          | ⚠️ Beta        | —                                                                         |
 | [1.x.x](https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/1.0.0) | [2.7.x, 3.0.0) | ✅ Released     | [`1.x`](https://github.com/justedlev/spring-boot-firebase-admin/tree/1.x) |
 | [2.x.x](https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/2.0.0) | [3.5.x, 4.0.0) | ✅ Released     | [`2.x`](https://github.com/justedlev/spring-boot-firebase-admin/tree/2.x) |
-| [3.x.x](https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/3.0.0) | [4.0.x, 5.0.0) | ✅ Released     | `main`                                                                    |
+| [3.x.x][3.x.x-central]                                                                                | [4.0.x, 5.0.0) | ✅ Released     | `main`                                                                    |
 
 Bug fixes for an older Spring Boot generation should target that line's maintenance branch, not `main`. `main` tracks
 the current generation (3.x); when the next generation begins, a maintenance branch is cut for the line it supersedes,
 the same way `1.x` and `2.x` were cut.
+
+<!-- x-release-please-start-version -->
+
+[3.x.x-central]: https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/3.0.3
+
+<!-- x-release-please-end -->
 
 ### ✨ Features
 
