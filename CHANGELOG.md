@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [3.0.6](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.5...v3.0.6) (2026-12-16)
+
+
+### 📚 Documentation
+
+* show live version badges in compatibility table ([7d6638a](https://github.com/justedlev/spring-boot-firebase-admin/commit/7d6638a3cbb9e5048326ffd80f0d1780f4693892))
+
 ## [3.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.4...v3.0.5) (2026-12-16)
 
 
