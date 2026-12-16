@@ -31,7 +31,7 @@ the same way `1.x` and `2.x` were cut.
 
 <!-- x-release-please-start-version -->
 
-[3.x.x-central]: https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/3.0.4
+[3.x.x-central]: https://central.sonatype.com/artifact/io.github.justedlev/firebase-spring-boot-starter/3.0.5
 
 <!-- x-release-please-end -->
 
@@ -60,7 +60,7 @@ the same way `1.x` and `2.x` were cut.
 <dependency>
     <groupId>io.github.justedlev</groupId>
     <artifactId>firebase-spring-boot-starter</artifactId>
-    <version>3.0.4</version>
+    <version>3.0.5</version>
 </dependency>
 ```
 

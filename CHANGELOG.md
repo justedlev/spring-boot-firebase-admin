@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [3.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.4...v3.0.5) (2026-12-16)
+
+
+### 📚 Documentation
+
+* let release-please bump the 3.x Maven Central link ([aaab7f4](https://github.com/justedlev/spring-boot-firebase-admin/commit/aaab7f4ae202235ecec1a78576de779e00b0bb90))
+* link compatibility rows to the latest release of each line ([61c1b3f](https://github.com/justedlev/spring-boot-firebase-admin/commit/61c1b3fae0635cf1e0a885353c07af05dd3ac4eb))
+* mark 3.x as released in compatibility table ([bd15363](https://github.com/justedlev/spring-boot-firebase-admin/commit/bd15363fb4d86f41e6e352d4be8bb0c63ab660c7))
+* update compatibility table for 3.x ([313ffd1](https://github.com/justedlev/spring-boot-firebase-admin/commit/313ffd12924582d5fe9c73fa28eacd9ea797c600))
+
 ## [3.0.4](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.3...v3.0.4) (2026-12-16)
 
 
