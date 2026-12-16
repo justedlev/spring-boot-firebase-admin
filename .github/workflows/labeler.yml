@@ -1,7 +1,7 @@
 name: 🤖 PR Auto Labeler
 
 on:
-  pull_request_target:
+  pull_request:
     types: [ opened, synchronize, reopened ]
     branches: [ main, develop ]
 
@@ -13,6 +13,8 @@ permissions:
 jobs:
   label:
     name: Apply labels based on changed files
+    # GITHUB_TOKEN is read-only for fork PRs on `pull_request`; skip them instead of failing
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Label PR by file changes
