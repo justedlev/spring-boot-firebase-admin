@@ -1,7 +1,6 @@
 package io.github.justedlev.firebase;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -17,7 +16,7 @@ import static com.google.firebase.FirebaseApp.DEFAULT_APP_NAME;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@lombok.Builder
 public class FirebaseProperties {
     /**
      * Firebase app name. Named apps fall back to their {@code firebase.apps} key when not set.
