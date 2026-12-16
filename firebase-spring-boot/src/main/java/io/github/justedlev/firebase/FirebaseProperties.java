@@ -1,7 +1,6 @@
 package io.github.justedlev.firebase;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -16,7 +15,7 @@ import static com.google.firebase.FirebaseApp.DEFAULT_APP_NAME;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@lombok.Builder
 public class FirebaseProperties {
     @lombok.Builder.Default
     private String name = DEFAULT_APP_NAME;
