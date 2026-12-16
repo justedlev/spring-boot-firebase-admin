@@ -17,10 +17,7 @@
   ],
   "exclude-paths": [
     ".github",
-    "docs",
-    ".gitattributes",
-    ".gitignore",
-    "*.md"
+    "docs"
   ],
   "plugins": [
     {
@@ -43,7 +40,8 @@
     },
     {
       "type": "docs",
-      "section": "📚 Documentation"
+      "section": "📚 Documentation",
+      "hidden": true
     },
     {
       "type": "test",
