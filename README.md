@@ -154,6 +154,12 @@ The Admin SDK switches to the emulators when `FIREBASE_AUTH_EMULATOR_HOST`, `FIR
 `FIRESTORE_EMULATOR_HOST` are set (`firebase emulators:exec` sets them for you). Use a `demo-` project ID so nothing
 can reach a real project. `StorageClient` does not support the Storage emulator.
 
+### 🧭 Sample
+
+[`samples/firebase-spring-boot-sample`](samples/firebase-spring-boot-sample) is a small runnable application with a
+default and a named app, Firebase Authentication, Firestore and Realtime Database endpoints, and instructions for
+running it against the Firebase Emulator Suite.
+
 ### 🔧 Customization
 
 Declare your own `FirebaseCredentialsFactory` or `FirebaseOptionsFactory` bean to replace the defaults, for example
