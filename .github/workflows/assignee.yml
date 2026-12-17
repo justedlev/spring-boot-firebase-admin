@@ -5,7 +5,6 @@ on:
     types:
       - opened
       - reopened
-      - synchronize
 
 permissions:
   pull-requests: write
@@ -18,8 +17,10 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Auto Assign
-        uses: actions-ecosystem/action-add-assignees@v1
-        with:
-          assignees: '${{ github.repository_owner }}'
-          github_token: '${{ secrets.GITHUB_TOKEN }}'
+      # The REST call replaces actions-ecosystem/action-add-assignees, which is unmaintained and targets Node 12
+      - name: Assign the repository owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ASSIGNEE: ${{ github.repository_owner }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/assignees" -f "assignees[]=$ASSIGNEE" --silent

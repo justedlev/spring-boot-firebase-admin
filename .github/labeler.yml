@@ -1,7 +1,7 @@
 "status: review":
   - changed-files:
       - any-glob-to-any-file:
-          - "*"
+          - '**'
 
 "type: build":
   - changed-files:
@@ -24,14 +24,18 @@
   - changed-files:
       - any-glob-to-any-file:
           - '**/config*/**'
-          - '**/*.yml'
+          - '**/src/*/resources/**'
           - '**/*.properties'
+          - 'firebase.json'
+          - '.firebaserc'
+          - 'emulator/**'
 
 "area: spring":
   - changed-files:
       - any-glob-to-any-file:
           - '**/application*.yml'
           - '**/application*.properties'
+          - '**/src/main/java/**/autoconfigure/**'
           - '**/src/main/java/**/config*/**'
           - '**/src/main/java/**/controller/**'
           - '**/src/main/resources/**'
@@ -60,8 +64,3 @@
           - '**/*.md'
           - '**/README.md'
           - '**/docs/**'
-
-"type: chore":
-  - changed-files:
-      - any-glob-to-any-file:
-          - '**/pom.xml'
