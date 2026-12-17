@@ -1,6 +1,12 @@
 package io.github.justedlev.firebase;
 
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.firestore.FirestoreOptions;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.ImplFirebaseTrampolines;
+import com.google.firebase.cloud.FirestoreClient;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.boot.context.properties.source.MapConfigurationPropertySource;
@@ -13,6 +19,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class DefaultFirebaseOptionsFactoryTest {
     private final GoogleCredentials credentials = GoogleCredentials.newBuilder().build();
     private final DefaultFirebaseOptionsFactory factory = new DefaultFirebaseOptionsFactory(props -> credentials);
+
+    @AfterEach
+    void afterEach() {
+        FirebaseApp.getApps().forEach(FirebaseApp::delete);
+    }
 
     @Test
     void mapsAllProperties() {
@@ -61,5 +72,81 @@ class DefaultFirebaseOptionsFactoryTest {
 
         assertThat(props.getConnectTimeout()).isEqualTo(Duration.ofSeconds(5));
         assertThat(props.getReadTimeout()).isEqualTo(Duration.ofMillis(1500));
+    }
+
+    @Test
+    void databaseEmulatorHostRewritesUrlKeepingNamespace() {
+        var props = FirebaseProperties.builder()
+                .db(FirebaseDatabaseProperties.builder().url("https://project-default-rtdb.firebaseio.com").build())
+                .emulator(FirebaseEmulatorProperties.builder().databaseHost("localhost:9000").build())
+                .build();
+
+        var options = factory.create(props);
+
+        assertThat(options.getDatabaseUrl()).isEqualTo("http://localhost:9000/?ns=project-default-rtdb");
+    }
+
+    @Test
+    void databaseEmulatorHostWithoutUrlUsesDefaultNamespace() {
+        var props = FirebaseProperties.builder()
+                .emulator(FirebaseEmulatorProperties.builder().databaseHost("localhost:9000").build())
+                .build();
+
+        assertThat(factory.create(props).getDatabaseUrl()).isEqualTo("http://localhost:9000/?ns=default");
+    }
+
+    @Test
+    void firestoreEmulatorHostReachesFirestoreClient() throws Exception {
+        var props = FirebaseProperties.builder()
+                .projectId("demo-project")
+                .emulator(FirebaseEmulatorProperties.builder().firestoreHost("localhost:8080").build())
+                .build();
+        var app = FirebaseApp.initializeApp(factory.create(props), "firestore-emulator");
+
+        var firestoreOptions = FirestoreClient.getFirestore(app).getOptions();
+
+        assertThat(firestoreOptions.getEmulatorHost()).isEqualTo("localhost:8080");
+        assertThat(firestoreOptions.getProjectId()).isEqualTo("demo-project");
+        // The gRPC client uses these: a plaintext channel to the emulator and emulator credentials, not the app's
+        assertThat(firestoreOptions.getTransportChannelProvider())
+                .isInstanceOfSatisfying(InstantiatingGrpcChannelProvider.class,
+                        provider -> assertThat(provider.getEndpoint()).isEqualTo("localhost:8080"));
+        assertThat(firestoreOptions.getCredentialsProvider().getCredentials())
+                .isInstanceOf(FirestoreOptions.EmulatorCredentials.class);
+    }
+
+    @Test
+    void firestoreEmulatorHostWithoutProjectIdDoesNotFailOptions() {
+        var props = FirebaseProperties.builder()
+                .emulator(FirebaseEmulatorProperties.builder().firestoreHost("localhost:8080").build())
+                .build();
+
+        var app = FirebaseApp.initializeApp(factory.create(props), "firestore-emulator-no-project");
+
+        assertThat(ImplFirebaseTrampolines.getFirestoreOptions(app).getEmulatorHost()).isEqualTo("localhost:8080");
+    }
+
+    @Test
+    void noEmulatorHostsKeepProductionEndpoints() {
+        var props = FirebaseProperties.builder()
+                .db(FirebaseDatabaseProperties.builder().url("https://project.firebaseio.com").build())
+                .build();
+        var app = FirebaseApp.initializeApp(factory.create(props), "no-emulator");
+
+        assertThat(app.getOptions().getDatabaseUrl()).isEqualTo("https://project.firebaseio.com");
+        assertThat(ImplFirebaseTrampolines.getFirestoreOptions(app)).isNull();
+    }
+
+    @Test
+    void emulatorHostsBindFromProperties() {
+        var source = new MapConfigurationPropertySource(Map.of(
+                "app.emulator.database-host", "127.0.0.1:9000",
+                "app.emulator.firestore-host", "127.0.0.1:8080"
+        ));
+
+        var props = new Binder(source).bind("app", FirebaseProperties.class).get();
+
+        assertThat(props.getEmulator().getDatabaseHost()).isEqualTo("127.0.0.1:9000");
+        assertThat(props.getEmulator().getFirestoreHost()).isEqualTo("127.0.0.1:8080");
     }
 }
