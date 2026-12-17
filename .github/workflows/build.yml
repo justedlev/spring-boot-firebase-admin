@@ -65,3 +65,12 @@ jobs:
           npx -y firebase-tools@${FIREBASE_TOOLS_VERSION} emulators:exec
           --project demo-firebase-spring-boot
           "./mvnw -B verify -Pit"
+
+      # Unit and integration tests write to the same JaCoCo data file, so this report covers both
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: firebase-spring-boot/target/site/jacoco/
+          if-no-files-found: warn

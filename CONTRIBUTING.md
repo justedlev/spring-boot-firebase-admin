@@ -49,6 +49,9 @@ It follows:
 * Cover auto-configuration logic
 * Use `ApplicationContextRunner` where applicable
 
+`./mvnw verify` writes a JaCoCo coverage report to `firebase-spring-boot/target/site/jacoco/index.html`.
+With `-Pit` the report also includes the integration tests; CI uploads that one as the `coverage-report` artifact.
+
 ### Integration tests
 
 Integration tests (`*IT.java`) start a real Spring Boot context and talk to the
