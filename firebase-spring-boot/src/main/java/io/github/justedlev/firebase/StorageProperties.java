@@ -3,6 +3,7 @@ package io.github.justedlev.firebase;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.jspecify.annotations.Nullable;
 
 @Data
 @AllArgsConstructor
@@ -17,5 +18,5 @@ public class StorageProperties {
     /**
      * The default Cloud Storage bucket name, without the {@code gs://} prefix.
      */
-    private String bucket;
+    private @Nullable String bucket;
 }

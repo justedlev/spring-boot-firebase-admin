@@ -10,6 +10,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import io.github.justedlev.firebase.FirebaseOptionsFactory;
 import io.github.justedlev.firebase.FirebaseProperties;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
@@ -41,8 +42,9 @@ import static io.github.justedlev.firebase.config.FirebaseConfigurationPropertie
 public class FirebaseAppsBeanDefinitionRegistryPostProcessor
         implements BeanDefinitionRegistryPostProcessor, EnvironmentAware, BeanFactoryAware {
     private static final String BEAN_NAME_SUFFIX = FirebaseApp.class.getSimpleName();
-    private FirebaseConfigurationProperties properties;
-    private BeanFactory beanFactory;
+    // set by the Aware callbacks, which Spring invokes before postProcessBeanDefinitionRegistry
+    private @Nullable FirebaseConfigurationProperties properties;
+    private @Nullable BeanFactory beanFactory;
 
     @Override
     public void setEnvironment(@NonNull Environment environment) {
@@ -58,6 +60,9 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
 
     @Override
     public void postProcessBeanDefinitionRegistry(@NonNull BeanDefinitionRegistry registry) throws BeansException {
+        if (properties == null) {
+            throw new IllegalStateException("Environment has not been set");
+        }
         properties.getApps()
                 .entrySet()
                 .stream()
@@ -95,7 +100,7 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
                                      Class<T> type, Function<FirebaseApp, T> factory) {
         var definition = BeanDefinitionBuilder.genericBeanDefinition(
                 type,
-                () -> factory.apply(beanFactory.getBean(appBeanName, FirebaseApp.class))
+                () -> factory.apply(beanFactory().getBean(appBeanName, FirebaseApp.class))
         ).addDependsOn(appBeanName).getBeanDefinition();
         registry.registerBeanDefinition(appKey + type.getSimpleName(), definition);
     }
@@ -106,6 +111,13 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
         // and collide on FirebaseApp.initializeApp.
         var name = FirebaseApp.DEFAULT_APP_NAME.equals(props.getName()) ? appKey : props.getName();
         return () -> new FirebaseAppFactoryBean(name, props,
-                () -> beanFactory.getBean(FirebaseOptionsFactory.class).create(props));
+                () -> beanFactory().getBean(FirebaseOptionsFactory.class).create(props));
+    }
+
+    private BeanFactory beanFactory() {
+        if (beanFactory == null) {
+            throw new IllegalStateException("BeanFactory has not been set");
+        }
+        return beanFactory;
     }
 }

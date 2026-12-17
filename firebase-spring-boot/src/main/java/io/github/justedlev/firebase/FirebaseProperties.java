@@ -3,6 +3,7 @@ package io.github.justedlev.firebase;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.Map;
@@ -26,32 +27,32 @@ public class FirebaseProperties {
     /**
      * Value of the {@code auth} variable in Realtime Database security rules.
      */
-    private Map<String, Object> databaseAuthVariableOverride;
+    private @Nullable Map<String, Object> databaseAuthVariableOverride;
     /**
      * Google Cloud project ID.
      */
-    private String projectId;
+    private @Nullable String projectId;
     /**
      * Service account email used to sign custom tokens.
      */
-    private String serviceAccountId;
+    private @Nullable String serviceAccountId;
     /**
      * Location of a credentials JSON file, e.g. {@code classpath:firebase.json} or
      * {@code file:/etc/firebase.json}. Application Default Credentials are used when not set.
      */
-    private String credentials;
+    private @Nullable String credentials;
     /**
      * Connect timeout for outgoing HTTP connections. Plain numbers are interpreted as milliseconds.
      */
-    private Duration connectTimeout;
+    private @Nullable Duration connectTimeout;
     /**
      * Read timeout for outgoing HTTP connections. Plain numbers are interpreted as milliseconds.
      */
-    private Duration readTimeout;
+    private @Nullable Duration readTimeout;
     /**
      * Write timeout for outgoing HTTP connections. Plain numbers are interpreted as milliseconds.
      */
-    private Duration writeTimeout;
+    private @Nullable Duration writeTimeout;
     /**
      * Firebase Authentication settings.
      */

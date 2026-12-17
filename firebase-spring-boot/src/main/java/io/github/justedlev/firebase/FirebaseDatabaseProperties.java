@@ -3,6 +3,7 @@ package io.github.justedlev.firebase;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.jspecify.annotations.Nullable;
 
 @Data
 @AllArgsConstructor
@@ -17,5 +18,5 @@ public class FirebaseDatabaseProperties {
     /**
      * The Realtime Database URL, e.g. {@code https://<project-id>-default-rtdb.firebaseio.com}.
      */
-    private String url;
+    private @Nullable String url;
 }
