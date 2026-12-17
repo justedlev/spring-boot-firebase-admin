@@ -153,6 +153,8 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.apps.<app>.storage.bucket`                  | Default Cloud Storage bucket (no `gs://` prefix); registers a `StorageClient` bean when set                     | -                                 |
 | `firebase.apps.<app>.storage.enabled`                 | Set to `false` to skip the `StorageClient` bean even though `storage.bucket` is set                              | `true`                            |
 | `firebase.apps.<app>.firestore.enabled`               | Register a `Firestore` bean                                                                                      | `false`                           |
+| `firebase.apps.<app>.emulator.database-host`          | Realtime Database emulator `host:port`; rewrites `db.url` to the emulator, keeping its namespace                 | -                                 |
+| `firebase.apps.<app>.emulator.firestore-host`         | Cloud Firestore emulator `host:port`                                                                             | -                                 |
 | `firebase.resource-server.enabled`                    | Register a `JwtDecoder` that accepts Firebase ID tokens, see [Spring Security](#-spring-security)                | `false`                           |
 | `firebase.resource-server.project-id`                 | Firebase project whose ID tokens are accepted                                                                    | `firebase.apps.default.project-id` |
 | `firebase.resource-server.check-revoked`              | Also reject revoked tokens and disabled users; calls Firebase Auth on every request                              | `false`                           |
@@ -207,7 +209,34 @@ the Firebase Auth backend on every request and requires the default app's `Fireb
 
 The Admin SDK switches to the emulators when `FIREBASE_AUTH_EMULATOR_HOST`, `FIREBASE_DATABASE_EMULATOR_HOST` or
 `FIRESTORE_EMULATOR_HOST` are set (`firebase emulators:exec` sets them for you). Use a `demo-` project ID so nothing
-can reach a real project. `StorageClient` does not support the Storage emulator.
+can reach a real project.
+
+The Realtime Database and Firestore emulators can also be set per app through properties, which work with Spring
+profiles and test property sources:
+
+```yaml
+firebase:
+  apps:
+    default:
+      project-id: demo-my-project
+      db:
+        url: https://demo-my-project-default-rtdb.firebaseio.com
+      firestore:
+        enabled: true
+      emulator:
+        database-host: localhost:9000 # connects to http://localhost:9000/?ns=demo-my-project-default-rtdb
+        firestore-host: localhost:8080
+```
+
+A `db.url` that already points at the emulator, such as `http://localhost:9000?ns=demo-my-project-default-rtdb`, works
+too.
+
+| Service           | Environment variable              | Property                  | Notes                                                                                                   |
+|-------------------|-----------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------|
+| Authentication    | `FIREBASE_AUTH_EMULATOR_HOST`     | -                         | The Admin SDK reads only the environment variable, for every app in the JVM; there is no per-app option |
+| Realtime Database | `FIREBASE_DATABASE_EMULATOR_HOST` | `emulator.database-host`  | The property wins when both are set                                                                     |
+| Firestore         | `FIRESTORE_EMULATOR_HOST`         | `emulator.firestore-host` | The property wins when both are set                                                                     |
+| Cloud Storage     | -                                 | -                         | `StorageClient` cannot target the Storage emulator                                                      |
 
 ### 🧭 Sample
 

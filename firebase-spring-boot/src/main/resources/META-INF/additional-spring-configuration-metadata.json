@@ -95,6 +95,18 @@
       "description": "Whether to register a Firestore bean.",
       "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
       "defaultValue": false
+    },
+    {
+      "name": "firebase.apps.default.emulator.database-host",
+      "type": "java.lang.String",
+      "description": "Realtime Database emulator host as 'host:port'. Rewrites 'db.url' to the emulator URL, keeping its namespace, like the FIREBASE_DATABASE_EMULATOR_HOST environment variable.",
+      "sourceType": "io.github.justedlev.firebase.FirebaseProperties"
+    },
+    {
+      "name": "firebase.apps.default.emulator.firestore-host",
+      "type": "java.lang.String",
+      "description": "Cloud Firestore emulator host as 'host:port', like the FIRESTORE_EMULATOR_HOST environment variable.",
+      "sourceType": "io.github.justedlev.firebase.FirebaseProperties"
     }
   ],
   "hints": [
