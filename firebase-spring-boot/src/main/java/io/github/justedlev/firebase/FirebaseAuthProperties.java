@@ -13,4 +13,9 @@ public class FirebaseAuthProperties {
      * Whether to register a {@code FirebaseAuth} bean.
      */
     private boolean enabled;
+    /**
+     * Multi-tenancy {@code TenantManager} settings.
+     */
+    @lombok.Builder.Default
+    private TenantManagerProperties tenantManager = new TenantManagerProperties();
 }

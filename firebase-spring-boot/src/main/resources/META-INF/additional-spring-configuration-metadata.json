@@ -57,6 +57,13 @@
       "defaultValue": false
     },
     {
+      "name": "firebase.apps.default.auth.tenant-manager.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to register a TenantManager bean. Independent of 'auth.enabled'.",
+      "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
+      "defaultValue": false
+    },
+    {
       "name": "firebase.apps.default.db.enabled",
       "type": "java.lang.Boolean",
       "description": "Whether to register a FirebaseDatabase bean. Only takes effect when 'db.url' is set.",
@@ -93,6 +100,20 @@
       "name": "firebase.apps.default.firestore.enabled",
       "type": "java.lang.Boolean",
       "description": "Whether to register a Firestore bean.",
+      "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "firebase.apps.default.remote-config.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to register a FirebaseRemoteConfig bean.",
+      "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "firebase.apps.default.project-management.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to register a FirebaseProjectManagement bean.",
       "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
       "defaultValue": false
     }

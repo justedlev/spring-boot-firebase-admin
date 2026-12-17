@@ -38,6 +38,9 @@ the same way `1.x` and `2.x` were cut.
     - `FirebaseMessaging` (Cloud Messaging)
     - `StorageClient` (Cloud Storage)
     - `Firestore`
+    - `TenantManager` (Auth multi-tenancy)
+    - `FirebaseRemoteConfig` (Remote Config)
+    - `FirebaseProjectManagement` (Project Management)
 - ✅ Credentials from the classpath, the filesystem, or
   [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials)
 - ✅ Opt-in Spring Security support: authenticate requests with Firebase ID tokens
@@ -104,7 +107,8 @@ public class DemoController {
 
 Every key under `firebase.apps` other than `default` registers a `FirebaseApp` bean named
 `<key>FirebaseApp`, plus `<key>FirebaseAuth`, `<key>FirebaseDatabase`, `<key>FirebaseMessaging`,
-`<key>StorageClient` and `<key>Firestore` for the services enabled on it. The Firebase app name defaults to the key.
+`<key>StorageClient`, `<key>Firestore`, `<key>TenantManager`, `<key>FirebaseRemoteConfig` and
+`<key>FirebaseProjectManagement` for the services enabled on it. The Firebase app name defaults to the key.
 
 ```yaml
 firebase:
@@ -147,12 +151,15 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.apps.<app>.read-timeout`                    | HTTP read timeout                                                                                                | SDK default                       |
 | `firebase.apps.<app>.write-timeout`                   | HTTP write timeout                                                                                               | SDK default                       |
 | `firebase.apps.<app>.auth.enabled`                    | Register a `FirebaseAuth` bean                                                                                   | `false`                           |
+| `firebase.apps.<app>.auth.tenant-manager.enabled`     | Register a `TenantManager` bean (works without `auth.enabled`)                                                   | `false`                           |
 | `firebase.apps.<app>.db.url`                          | Realtime Database URL; registers a `FirebaseDatabase` bean when set                                             | -                                 |
 | `firebase.apps.<app>.db.enabled`                      | Set to `false` to skip the `FirebaseDatabase` bean even though `db.url` is set                                   | `true`                            |
 | `firebase.apps.<app>.messaging.enabled`               | Register a `FirebaseMessaging` bean                                                                              | `false`                           |
 | `firebase.apps.<app>.storage.bucket`                  | Default Cloud Storage bucket (no `gs://` prefix); registers a `StorageClient` bean when set                     | -                                 |
 | `firebase.apps.<app>.storage.enabled`                 | Set to `false` to skip the `StorageClient` bean even though `storage.bucket` is set                              | `true`                            |
 | `firebase.apps.<app>.firestore.enabled`               | Register a `Firestore` bean                                                                                      | `false`                           |
+| `firebase.apps.<app>.remote-config.enabled`           | Register a `FirebaseRemoteConfig` bean                                                                           | `false`                           |
+| `firebase.apps.<app>.project-management.enabled`      | Register a `FirebaseProjectManagement` bean                                                                      | `false`                           |
 | `firebase.resource-server.enabled`                    | Register a `JwtDecoder` that accepts Firebase ID tokens, see [Spring Security](#-spring-security)                | `false`                           |
 | `firebase.resource-server.project-id`                 | Firebase project whose ID tokens are accepted                                                                    | `firebase.apps.default.project-id` |
 | `firebase.resource-server.check-revoked`              | Also reject revoked tokens and disabled users; calls Firebase Auth on every request                              | `false`                           |
