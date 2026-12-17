@@ -6,6 +6,8 @@ import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.health.contributor.Status;
 
 import java.io.IOException;
@@ -51,6 +53,7 @@ class FirebaseHealthIndicatorTest {
     }
 
     @Test
+    @DisabledIfEnvironmentVariable(named = "FIREBASE_AUTH_EMULATOR_HOST", matches = ".+", disabledReason = "the SDK uses emulator credentials")
     void down_whenRefreshFails() {
         var credentials = new GoogleCredentials() {
             @Override
@@ -65,6 +68,21 @@ class FirebaseHealthIndicatorTest {
         assertThat(health.getDetails())
                 .containsEntry("app", "down")
                 .containsEntry("error", "java.io.IOException: invalid_grant");
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "FIREBASE_AUTH_EMULATOR_HOST", matches = ".+")
+    void up_inEmulatorMode_evenWhenRefreshWouldFail() {
+        var credentials = new GoogleCredentials() {
+            @Override
+            public AccessToken refreshAccessToken() throws IOException {
+                throw new IOException("invalid_grant");
+            }
+        };
+
+        var health = new FirebaseHealthIndicator(app("emulator", credentials)).health();
+
+        assertThat(health.getStatus()).isEqualTo(Status.UP);
     }
 
     @Test

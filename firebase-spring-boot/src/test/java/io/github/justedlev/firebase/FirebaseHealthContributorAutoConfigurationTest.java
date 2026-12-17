@@ -10,6 +10,7 @@ import io.github.justedlev.firebase.config.FirebaseTestConfiguration;
 import io.github.justedlev.firebase.health.FirebaseHealthIndicator;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.health.contributor.CompositeHealthContributor;
 import org.springframework.boot.health.contributor.HealthContributor;
@@ -43,6 +44,7 @@ class FirebaseHealthContributorAutoConfigurationTest {
     }
 
     @Test
+    @DisabledIfEnvironmentVariable(named = "FIREBASE_AUTH_EMULATOR_HOST", matches = ".+", disabledReason = "the SDK uses emulator credentials")
     void defaultApp_registersCompositeWithOneIndicator() {
         runner.withPropertyValues("firebase.apps.default.project-id=default-project")
                 .run(context -> {
