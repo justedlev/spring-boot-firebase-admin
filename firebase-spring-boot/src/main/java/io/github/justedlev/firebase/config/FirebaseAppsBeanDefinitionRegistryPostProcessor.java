@@ -37,9 +37,19 @@ import static io.github.justedlev.firebase.config.FirebaseConfigurationPropertie
  * The {@link FirebaseOptionsFactory} is looked up only when an app bean is created, so the
  * factory (and anything it depends on) is still a regular bean, processed by all
  * {@link org.springframework.beans.factory.config.BeanPostProcessor BeanPostProcessors}.
+ * <p>
+ * The registered bean definitions use instance suppliers, which ahead-of-time processing cannot turn into
+ * code. They are therefore marked with {@link #REGISTERED_BY_ATTRIBUTE} and left out of ahead-of-time
+ * processing by {@link FirebaseAppsBeanRegistrationExcludeFilter}; in a native image this post-processor
+ * registers them at runtime instead, from the runtime {@code firebase.apps} properties.
  */
 public class FirebaseAppsBeanDefinitionRegistryPostProcessor
         implements BeanDefinitionRegistryPostProcessor, EnvironmentAware, BeanFactoryAware {
+    /**
+     * Attribute set on every bean definition this post-processor registers.
+     */
+    public static final String REGISTERED_BY_ATTRIBUTE =
+            FirebaseAppsBeanDefinitionRegistryPostProcessor.class.getName() + ".registeredBy";
     private static final String BEAN_NAME_SUFFIX = FirebaseApp.class.getSimpleName();
     private FirebaseConfigurationProperties properties;
     private BeanFactory beanFactory;
@@ -72,6 +82,7 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
                 firebaseAppFactoryBeanSupplier(appKey, props)
         ).getBeanDefinition();
         appDefinition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, FirebaseApp.class);
+        appDefinition.setAttribute(REGISTERED_BY_ATTRIBUTE, Boolean.TRUE);
         registry.registerBeanDefinition(appBeanName, appDefinition);
 
         if (props.getAuth().isEnabled()) {
@@ -97,6 +108,7 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
                 type,
                 () -> factory.apply(beanFactory.getBean(appBeanName, FirebaseApp.class))
         ).addDependsOn(appBeanName).getBeanDefinition();
+        definition.setAttribute(REGISTERED_BY_ATTRIBUTE, Boolean.TRUE);
         registry.registerBeanDefinition(appKey + type.getSimpleName(), definition);
     }
 
