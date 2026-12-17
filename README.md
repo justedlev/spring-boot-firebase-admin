@@ -42,6 +42,7 @@ the same way `1.x` and `2.x` were cut.
   [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials)
 - ✅ Extensible: replace `FirebaseCredentialsFactory` or `FirebaseOptionsFactory` with your own bean
 - ✅ Apps are deleted cleanly on context shutdown (DevTools restarts and test contexts work)
+- ✅ Actuator health check per `FirebaseApp` (see [Health check](#-health-check))
 
 ### 📦 Usage
 
@@ -147,6 +148,19 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.apps.<app>.storage.bucket`                  | Default Cloud Storage bucket (no `gs://` prefix); registers a `StorageClient` bean when set                     | -                                 |
 | `firebase.apps.<app>.storage.enabled`                 | Set to `false` to skip the `StorageClient` bean even though `storage.bucket` is set                              | `true`                            |
 | `firebase.apps.<app>.firestore.enabled`               | Register a `Firestore` bean                                                                                      | `false`                           |
+| `management.health.firebase.enabled`                  | Enable the Firebase health contributor                                                                           | `true`                            |
+
+### 🩺 Health check
+
+With Spring Boot Actuator (`spring-boot-starter-actuator`) on the classpath, a `firebase` health contributor reports one
+entry per `FirebaseApp` bean, keyed by bean name, e.g. `/actuator/health/firebase/defaultFirebaseApp`. Each entry is
+`UP` when the app's credentials can obtain an access token, and shows the app name and project ID as details; tokens
+and credentials are never included.
+
+The check reuses a cached token while it is valid and contacts the Google token endpoint only after it expires, so a
+revoked key shows up within the token lifetime (about an hour). It does not call Firestore, the Realtime Database or
+other services: those calls are billed, need data-access permissions and would make frequent probes slow. Add your own
+`HealthIndicator` if you need such a check. Disable the contributor with `management.health.firebase.enabled=false`.
 
 ### 🧪 Firebase Emulator Suite
 
