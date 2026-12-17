@@ -3,10 +3,13 @@ package io.github.justedlev.firebase.config;
 import com.google.cloud.firestore.Firestore;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.multitenancy.TenantManager;
 import com.google.firebase.cloud.FirestoreClient;
 import com.google.firebase.cloud.StorageClient;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.projectmanagement.FirebaseProjectManagement;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.github.justedlev.firebase.FirebaseOptionsFactory;
 import io.github.justedlev.firebase.FirebaseProperties;
 import org.jspecify.annotations.NonNull;
@@ -32,7 +35,8 @@ import static io.github.justedlev.firebase.config.FirebaseConfigurationPropertie
  * Registers a {@link FirebaseApp} bean named {@code <key>FirebaseApp} for every entry under
  * {@code firebase.apps}, except {@code default}, along with its enabled service beans:
  * {@code <key>FirebaseAuth}, {@code <key>FirebaseDatabase}, {@code <key>FirebaseMessaging},
- * {@code <key>StorageClient} and {@code <key>Firestore}.
+ * {@code <key>StorageClient}, {@code <key>Firestore}, {@code <key>TenantManager},
+ * {@code <key>FirebaseRemoteConfig} and {@code <key>FirebaseProjectManagement}.
  * <p>
  * The {@link FirebaseOptionsFactory} is looked up only when an app bean is created, so the
  * factory (and anything it depends on) is still a regular bean, processed by all
@@ -88,6 +92,17 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor
         }
         if (props.getFirestore().isEnabled()) {
             registerService(registry, appKey, appBeanName, Firestore.class, FirestoreClient::getFirestore);
+        }
+        if (props.getAuth().getTenantManager().isEnabled()) {
+            registerService(registry, appKey, appBeanName, TenantManager.class,
+                    app -> FirebaseAuth.getInstance(app).getTenantManager());
+        }
+        if (props.getRemoteConfig().isEnabled()) {
+            registerService(registry, appKey, appBeanName, FirebaseRemoteConfig.class, FirebaseRemoteConfig::getInstance);
+        }
+        if (props.getProjectManagement().isEnabled()) {
+            registerService(registry, appKey, appBeanName, FirebaseProjectManagement.class,
+                    FirebaseProjectManagement::getInstance);
         }
     }
 
