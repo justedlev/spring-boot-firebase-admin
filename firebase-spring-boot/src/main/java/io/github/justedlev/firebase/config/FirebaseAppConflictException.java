@@ -19,7 +19,7 @@ public class FirebaseAppConflictException extends IllegalStateException {
     }
 
     /**
-     * @return the conflicting Firebase app name
+     * Returns the conflicting Firebase app name.
      */
     public String getAppName() {
         return appName;
