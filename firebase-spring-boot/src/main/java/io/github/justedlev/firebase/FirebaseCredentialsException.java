@@ -26,15 +26,15 @@ public class FirebaseCredentialsException extends IllegalStateException {
     }
 
     /**
-     * @return why the credentials could not be loaded
+     * Returns why the credentials could not be loaded.
      */
     public Reason getReason() {
         return reason;
     }
 
     /**
-     * @return the configured credentials location, or {@code null} when Application Default Credentials
-     * were requested
+     * Returns the configured credentials location, or {@code null} when Application Default Credentials were
+     * requested.
      */
     public @Nullable String getLocation() {
         return location;
