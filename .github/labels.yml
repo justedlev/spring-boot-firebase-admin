@@ -1,0 +1,20 @@
+# Labels specific to this repository. The sync workflow combines them with the shared sets from
+# justedlev/github-labels and deletes every label that neither defines, so keep labels used here listed.
+
+# Managed by release-please to find release PRs; deleting them breaks release tagging
+- name: "autorelease: pending"
+  color: "ededed"
+  description: "Release PR waiting to be tagged (managed by release-please)"
+
+- name: "autorelease: tagged"
+  color: "ededed"
+  description: "Release PR that has been tagged (managed by release-please)"
+
+# Applied by the PR auto-labeler (.github/labeler.yml)
+- name: "type: build"
+  color: "ededed"
+  description: "Changes to the build or dependencies"
+
+- name: "type: tests"
+  color: "ededed"
+  description: "Adds or updates tests"
