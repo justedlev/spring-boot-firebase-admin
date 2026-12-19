@@ -4,7 +4,7 @@
 
     <groupId>io.github.justedlev</groupId>
     <artifactId>spring-boot-firebase-admin</artifactId>
-    <version>3.0.5</version>
+    <version>3.1.0</version>
     <packaging>pom</packaging>
     <name>Spring Boot Firebase Admin SDK Parent</name>
     <description>A lightweight Firebase Admin SDK integration for Spring Boot</description>
@@ -36,9 +36,7 @@
         <url>https://github.com/justedlev/spring-boot-firebase-admin/actions</url>
     </ciManagement>
     <!-- keep module POMs pointing at the repository root instead of appending each module's path -->
-    <scm child.scm.connection.inherit.append.path="false"
-         child.scm.developerConnection.inherit.append.path="false"
-         child.scm.url.inherit.append.path="false">
+    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
         <connection>scm:git:git://github.com/justedlev/spring-boot-firebase-admin.git</connection>
         <developerConnection>scm:git:ssh://git@github.com/justedlev/spring-boot-firebase-admin.git</developerConnection>
         <url>https://github.com/justedlev/spring-boot-firebase-admin</url>
