@@ -78,8 +78,7 @@ public final class FirebaseAppFactoryBean implements SmartFactoryBean<FirebaseAp
             // the app may have been deleted outside Spring, e.g. FirebaseApp.getApps().forEach(FirebaseApp::delete)
             if (lease != null && FirebaseApp.getApps().contains(lease.app)) {
                 if (!lease.properties.equals(properties)) {
-                    throw new IllegalStateException("FirebaseApp '" + name + "' is already initialized by another "
-                            + "application context with different properties; give each configuration its own app name");
+                    throw new FirebaseAppConflictException(name);
                 }
                 lease.count++;
                 return lease.app;
