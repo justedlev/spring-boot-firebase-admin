@@ -25,6 +25,7 @@ import org.springframework.context.annotation.Configuration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -52,10 +53,10 @@ class FirebaseHealthContributorAutoConfigurationTest {
 
                     assertThat(contributor).isInstanceOf(CompositeHealthContributor.class);
                     assertThat(names((CompositeHealthContributor) contributor)).containsExactly("defaultFirebaseApp");
-                    var indicator = ((CompositeHealthContributor) contributor).getContributor("defaultFirebaseApp");
-                    assertThat(indicator).isInstanceOf(FirebaseHealthIndicator.class);
+                    var composite = (CompositeHealthContributor) contributor;
+                    assertThat(composite.getContributor("defaultFirebaseApp")).isInstanceOf(FirebaseHealthIndicator.class);
                     // the test credentials cannot obtain a token
-                    assertThat(((HealthIndicator) indicator).health().getStatus()).isEqualTo(Status.DOWN);
+                    assertThat(status(composite, "defaultFirebaseApp")).isEqualTo(Status.DOWN);
                 });
     }
 
@@ -91,9 +92,8 @@ class FirebaseHealthContributorAutoConfigurationTest {
                 .withUserConfiguration(UserFirebaseAppConfiguration.class)
                 .run(context -> {
                     var contributor = context.getBean(CONTRIBUTOR, CompositeHealthContributor.class);
-                    var indicator = (HealthIndicator) contributor.getContributor("customFirebaseApp");
 
-                    assertThat(indicator.health().getStatus()).isEqualTo(Status.UP);
+                    assertThat(status(contributor, "customFirebaseApp")).isEqualTo(Status.UP);
                 });
     }
 
@@ -158,6 +158,11 @@ class FirebaseHealthContributorAutoConfigurationTest {
 
     private static Iterable<String> names(HealthContributors contributors) {
         return contributors.stream().map(HealthContributors.Entry::name).toList();
+    }
+
+    private static Status status(HealthContributors contributors, String name) {
+        var indicator = (HealthIndicator) Objects.requireNonNull(contributors.getContributor(name), name);
+        return Objects.requireNonNull(indicator.health(), name).getStatus();
     }
 
     @Configuration(proxyBeanMethods = false)
