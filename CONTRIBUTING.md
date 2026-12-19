@@ -42,12 +42,17 @@ It follows:
 * Use meaningful names
 * Avoid premature optimization
 * Write small, focused classes
+* Packages are `@NullMarked` (JSpecify): mark anything that may be null `@Nullable`. On JDK 21+ the build
+  runs [NullAway](https://github.com/uber/NullAway) through Error Prone and fails on nullness errors
 
 ### Tests
 
 * Add tests for new features
 * Cover auto-configuration logic
 * Use `ApplicationContextRunner` where applicable
+
+`./mvnw verify` writes a JaCoCo coverage report to `firebase-spring-boot/target/site/jacoco/index.html`.
+With `-Pit` the report also includes the integration tests; CI uploads that one as the `coverage-report` artifact.
 
 ### Integration tests
 

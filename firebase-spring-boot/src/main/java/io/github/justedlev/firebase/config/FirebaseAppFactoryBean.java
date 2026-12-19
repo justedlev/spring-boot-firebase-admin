@@ -3,6 +3,7 @@ package io.github.justedlev.firebase.config;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import io.github.justedlev.firebase.FirebaseProperties;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.SmartFactoryBean;
 
@@ -28,7 +29,7 @@ public final class FirebaseAppFactoryBean implements SmartFactoryBean<FirebaseAp
     private final String name;
     private final FirebaseProperties properties;
     private final Supplier<FirebaseOptions> options;
-    private FirebaseApp app;
+    private @Nullable FirebaseApp app;
 
     /**
      * @param name       the Firebase app name
