@@ -72,6 +72,27 @@ class FirebaseResourceServerAutoConfigurationTest {
     }
 
     @Test
+    void worksWithoutFirebaseAutoConfiguration() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseResourceServerAutoConfiguration.class))
+                .withPropertyValues(
+                        "firebase.resource-server.enabled=true",
+                        "firebase.resource-server.project-id=demo-project"
+                )
+                .run(context -> assertThat(context).hasSingleBean(JwtDecoder.class));
+    }
+
+    @Test
+    void failsWithoutProjectIdOrFirebaseAutoConfiguration() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseResourceServerAutoConfiguration.class))
+                .withPropertyValues("firebase.resource-server.enabled=true")
+                .run(context -> assertThat(context).getFailure()
+                        .rootCause()
+                        .hasMessageContaining("firebase.resource-server.project-id"));
+    }
+
+    @Test
     void checkRevokedRequiresFirebaseAuth() {
         runner.withPropertyValues(
                         "firebase.resource-server.enabled=true",
