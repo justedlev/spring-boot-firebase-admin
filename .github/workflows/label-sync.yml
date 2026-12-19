@@ -6,28 +6,51 @@ on:
       - main
     paths:
       - '.github/labels.yml'
+      - '.github/workflows/label-sync.yml'
+  # preview only (dry run), so a change to the label config shows what it would create or delete
+  pull_request:
+    paths:
+      - '.github/labels.yml'
+      - '.github/workflows/label-sync.yml'
+  # picks up changes to the shared sets in justedlev/github-labels
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-labels:
     name: Sync Labels from YAML
+    # GITHUB_TOKEN is read-only for fork PRs on `pull_request`; skip them instead of failing
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       REMOTE_CONFIG_URL: https://raw.githubusercontent.com/${{ github.repository_owner }}/github-labels/main
     steps:
+      - name: Checkout repository labels
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/labels.yml
+          sparse-checkout-cone-mode: false
+
       - name: Sync GitHub labels
         uses: EndBug/label-sync@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # removes labels defined in none of the files below
           delete-other-labels: true
+          dry-run: ${{ github.event_name == 'pull_request' }}
           config-file: |
             ${{ env.REMOTE_CONFIG_URL }}/language.yml
             ${{ env.REMOTE_CONFIG_URL }}/priority.yml
             ${{ env.REMOTE_CONFIG_URL }}/status.yml
             ${{ env.REMOTE_CONFIG_URL }}/type.yml
             ${{ env.REMOTE_CONFIG_URL }}/area.yml
+            .github/labels.yml

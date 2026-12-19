@@ -9,16 +9,26 @@ on:
     types: [ created ]
   workflow_dispatch:
 
+# release-please acts as the justedlev[bot] GitHub App, so its release PRs can be approved by the code owner
+# and the releases it publishes trigger other workflows (sonatype-deploy.yml); GITHUB_TOKEN only checks out
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+  contents: read
 
 jobs:
   release:
     name: Create Release
     runs-on: ubuntu-latest
     steps:
+      - id: app-token
+        name: Create GitHub App token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
       - id: checkout
         name: Checkout code
         uses: actions/checkout@v7
@@ -27,6 +37,6 @@ jobs:
         name: Run release-please
         uses: googleapis/release-please-action@v5
         with:
-          token: '${{ secrets.RELEASE_PLEASE_TOKEN }}'
+          token: ${{ steps.app-token.outputs.token }}
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
