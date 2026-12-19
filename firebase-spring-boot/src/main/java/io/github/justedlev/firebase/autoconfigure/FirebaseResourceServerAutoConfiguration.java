@@ -6,6 +6,7 @@ import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
 import io.github.justedlev.firebase.security.FirebaseIdTokenValidators;
 import io.github.justedlev.firebase.security.FirebaseResourceServerProperties;
 import io.github.justedlev.firebase.security.FirebaseRevocationValidator;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
@@ -66,7 +67,7 @@ public class FirebaseResourceServerAutoConfiguration {
     }
 
     private static String resolveProjectId(FirebaseResourceServerProperties properties,
-                                           FirebaseConfigurationProperties firebaseProperties) {
+                                           @Nullable FirebaseConfigurationProperties firebaseProperties) {
         if (StringUtils.hasText(properties.getProjectId())) {
             return properties.getProjectId();
         }
