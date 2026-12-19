@@ -47,6 +47,7 @@
     <modules>
         <module>firebase-spring-boot</module>
         <module>firebase-spring-boot-starter</module>
+        <module>firebase-spring-boot-testcontainers</module>
         <module>samples/firebase-spring-boot-sample</module>
     </modules>
 

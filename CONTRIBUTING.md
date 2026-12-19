@@ -56,17 +56,17 @@ With `-Pit` the report also includes the integration tests; CI uploads that one 
 
 ### Integration tests
 
-Integration tests (`*IT.java`) start a real Spring Boot context and talk to the
-[Firebase Emulator Suite](https://firebase.google.com/docs/emulator-suite) (Auth, Realtime Database, Firestore).
-They run in the `it` Maven profile and need Node.js 20+ and Java 21+ for the emulators:
+Integration tests (`*IT.java`) live in `firebase-spring-boot-testcontainers`. They start a real Spring Boot context
+against the [Firebase Emulator Suite](https://firebase.google.com/docs/emulator-suite) (Auth, Realtime Database,
+Firestore) in a `FirebaseEmulatorContainer`, so they only need Docker:
 
 ```bash
-npx -y firebase-tools@15.33.0 emulators:exec --project demo-firebase-spring-boot "./mvnw verify -Pit"
+./mvnw verify -Pit
 ```
 
-`emulators:exec` exports the `*_EMULATOR_HOST` variables the Admin SDK reads; the tests refuse to run without them.
-The `demo-` project ID guarantees nothing reaches a real Firebase project. Emulator ports and rules live in
-`firebase.json` and `emulator/`.
+The container runs with the deny-all security rules in `emulator/` (also used by the root `firebase.json` for running
+the emulators by hand), which checks that the apps connect as emulator admins. The `demo-` project ID guarantees nothing reaches a real Firebase
+project.
 
 The Java Admin SDK cannot point `StorageClient` at the Storage emulator, so Cloud Storage is only covered by unit
 tests.
