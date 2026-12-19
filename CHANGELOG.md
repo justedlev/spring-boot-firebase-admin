@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [3.1.0](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.5...v3.1.0) (2026-12-19)
+
+
+### 🚀 Features
+
+* add Actuator health contributor for Firebase apps ([1d5efe9](https://github.com/justedlev/spring-boot-firebase-admin/commit/1d5efe99e06f723d074d4f2b8bf0ace6a18e2c18))
+* add Actuator health contributor for Firebase apps ([04c6300](https://github.com/justedlev/spring-boot-firebase-admin/commit/04c63009184e372458a43ed42d67226c601d5b41)), refs [#141](https://github.com/justedlev/spring-boot-firebase-admin/issues/141)
+* add failure analyzers for common Firebase startup errors ([2dbb0a3](https://github.com/justedlev/spring-boot-firebase-admin/commit/2dbb0a3bbf9dde2a5d717601c3e29ce8e1a1bf8f))
+* add failure analyzers for common Firebase startup errors ([7b0dc5c](https://github.com/justedlev/spring-boot-firebase-admin/commit/7b0dc5cefa7a7691af8cca7e4629789aaf80b129)), refs [#143](https://github.com/justedlev/spring-boot-firebase-admin/issues/143)
+* authenticate requests with Firebase ID tokens via Spring Security ([625c8f3](https://github.com/justedlev/spring-boot-firebase-admin/commit/625c8f3dbfd700ee337b721d04d8fb8a65cc6f63))
+* authenticate requests with Firebase ID tokens via Spring Security ([152dbbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/152dbbe7822761ff11d32636bbbd9a551a074fd3)), refs [#140](https://github.com/justedlev/spring-boot-firebase-admin/issues/140)
+
+
+### 🐛 Bug Fixes
+
+* declare nullable Firebase properties in resource server config ([51f58a4](https://github.com/justedlev/spring-boot-firebase-admin/commit/51f58a4a69bbc58d81158a795aba91488b0ff2ce))
+* declare nullable Firebase properties in resource server config ([8799a82](https://github.com/justedlev/spring-boot-firebase-admin/commit/8799a821bbfe998f06c464b8db80c19174d748aa))
+* mark the optional Firebase properties as @Nullable for NullAway ([e55e85f](https://github.com/justedlev/spring-boot-firebase-admin/commit/e55e85fd49f6497f5d505844176109da2f52cdca))
+
+
+### 🧪 Tests
+
+* account for emulator credentials in Firebase health tests ([307ccca](https://github.com/justedlev/spring-boot-firebase-admin/commit/307ccca114a75e8135ceb59049743567621a3c0f))
+* satisfy NullAway in Firebase health contributor tests ([cb3b604](https://github.com/justedlev/spring-boot-firebase-admin/commit/cb3b6049d8cd6e8c83d089f317dd93a494aa7b6b))
+
+
+### ⚙️ Build
+
+* add JaCoCo coverage report ([412fa4d](https://github.com/justedlev/spring-boot-firebase-admin/commit/412fa4d3c84d119c477fecfbbccf4b7888c082b4))
+* add JaCoCo, CodeQL and NullAway code-quality tooling ([67c4903](https://github.com/justedlev/spring-boot-firebase-admin/commit/67c4903117b9585088605745bd2791f57c9dfc9e))
+* check nullness with NullAway and Error Prone ([9ff449d](https://github.com/justedlev/spring-boot-firebase-admin/commit/9ff449d4da6607603349c570022e0307e6d9e24d)), refs [#149](https://github.com/justedlev/spring-boot-firebase-admin/issues/149)
+* fix scm developerConnection URL ([750a582](https://github.com/justedlev/spring-boot-firebase-admin/commit/750a5820dfaa736e316aab96d253de9aa05b8493))
+* fix scm developerConnection URL ([f190043](https://github.com/justedlev/spring-boot-firebase-admin/commit/f1900432df05fa9e0b490d3155d90dcb8f6bf209))
+* remove unused maven-release-plugin ([2fa8ae5](https://github.com/justedlev/spring-boot-firebase-admin/commit/2fa8ae50522499795f6549a9ca469f2756889424))
+* remove unused maven-release-plugin ([a38297c](https://github.com/justedlev/spring-boot-firebase-admin/commit/a38297c3c77937bd429c0d20fdaaaf8f658f59b0)), refs [#150](https://github.com/justedlev/spring-boot-firebase-admin/issues/150)
+
 ## [3.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.4...v3.0.5) (2026-12-16)
 
 
