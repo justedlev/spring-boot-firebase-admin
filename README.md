@@ -55,7 +55,7 @@ the same way `1.x` and `2.x` were cut.
 <dependency>
     <groupId>io.github.justedlev</groupId>
     <artifactId>firebase-spring-boot-starter</artifactId>
-    <version>3.0.5</version>
+    <version>3.1.0</version>
 </dependency>
 ```
 

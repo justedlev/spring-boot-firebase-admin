@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [3.1.0](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.5...v3.1.0) (2026-12-19)
+
+
+### 🚀 Features
+
+* authenticate requests with Firebase ID tokens via Spring Security ([625c8f3](https://github.com/justedlev/spring-boot-firebase-admin/commit/625c8f3dbfd700ee337b721d04d8fb8a65cc6f63))
+* authenticate requests with Firebase ID tokens via Spring Security ([152dbbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/152dbbe7822761ff11d32636bbbd9a551a074fd3)), refs [#140](https://github.com/justedlev/spring-boot-firebase-admin/issues/140)
+
+
+### ⚙️ Build
+
+* remove unused maven-release-plugin ([2fa8ae5](https://github.com/justedlev/spring-boot-firebase-admin/commit/2fa8ae50522499795f6549a9ca469f2756889424))
+* remove unused maven-release-plugin ([a38297c](https://github.com/justedlev/spring-boot-firebase-admin/commit/a38297c3c77937bd429c0d20fdaaaf8f658f59b0)), refs [#150](https://github.com/justedlev/spring-boot-firebase-admin/issues/150)
+
 ## [3.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.4...v3.0.5) (2026-12-16)
 
 
