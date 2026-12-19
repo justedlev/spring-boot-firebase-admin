@@ -3,10 +3,13 @@ package io.github.justedlev.firebase.autoconfigure;
 import com.google.cloud.firestore.Firestore;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.multitenancy.TenantManager;
 import com.google.firebase.cloud.FirestoreClient;
 import com.google.firebase.cloud.StorageClient;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.projectmanagement.FirebaseProjectManagement;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.github.justedlev.firebase.DefaultFirebaseCredentialsFactory;
 import io.github.justedlev.firebase.DefaultFirebaseOptionsFactory;
 import io.github.justedlev.firebase.FirebaseCredentialsFactory;
@@ -99,5 +102,29 @@ public class FirebaseAutoConfiguration {
     @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.firestore", value = "enabled")
     public Firestore defaultFirestore(FirebaseApp firebaseApp) {
         return FirestoreClient.getFirestore(firebaseApp);
+    }
+
+    @Bean
+    @Primary
+    @ConditionalOnSingleCandidate(FirebaseApp.class)
+    @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.auth.tenant-manager", value = "enabled")
+    public TenantManager defaultTenantManager(FirebaseApp firebaseApp) {
+        return FirebaseAuth.getInstance(firebaseApp).getTenantManager();
+    }
+
+    @Bean
+    @Primary
+    @ConditionalOnSingleCandidate(FirebaseApp.class)
+    @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.remote-config", value = "enabled")
+    public FirebaseRemoteConfig defaultFirebaseRemoteConfig(FirebaseApp firebaseApp) {
+        return FirebaseRemoteConfig.getInstance(firebaseApp);
+    }
+
+    @Bean
+    @Primary
+    @ConditionalOnSingleCandidate(FirebaseApp.class)
+    @ConditionalOnBooleanProperty(prefix = PREFIX + ".apps.default.project-management", value = "enabled")
+    public FirebaseProjectManagement defaultFirebaseProjectManagement(FirebaseApp firebaseApp) {
+        return FirebaseProjectManagement.getInstance(firebaseApp);
     }
 }

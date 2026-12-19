@@ -5,9 +5,12 @@ import com.google.cloud.firestore.Firestore;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.multitenancy.TenantManager;
 import com.google.firebase.cloud.StorageClient;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.projectmanagement.FirebaseProjectManagement;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.github.justedlev.firebase.autoconfigure.FirebaseAutoConfiguration;
 import io.github.justedlev.firebase.config.FirebaseAppConflictException;
 import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
@@ -170,6 +173,50 @@ class FirebaseAutoConfigurationTest {
     }
 
     @Test
+    void whenAdditionalServicesEnabled_thenDefaultBeansCreated() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.default.auth.tenant-manager.enabled=true",
+                        "firebase.apps.default.remote-config.enabled=true",
+                        "firebase.apps.default.project-management.enabled=true"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    var app = context.getBean(FirebaseApp.class);
+                    // the tenant manager does not require the FirebaseAuth bean
+                    assertThat(context).doesNotHaveBean(FirebaseAuth.class);
+                    assertThat(context.getBean(TenantManager.class))
+                            .isSameAs(FirebaseAuth.getInstance(app).getTenantManager());
+                    assertThat(context.getBean(FirebaseRemoteConfig.class))
+                            .isSameAs(FirebaseRemoteConfig.getInstance(app));
+                    assertThat(context.getBean(FirebaseProjectManagement.class))
+                            .isSameAs(FirebaseProjectManagement.getInstance(app));
+                });
+    }
+
+    @Test
+    void whenAdditionalServicesNotEnabled_thenNoDefaultBeans() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.default.auth.enabled=true",
+                        "firebase.apps.default.remote-config.enabled=false"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    assertThat(context).hasSingleBean(FirebaseAuth.class);
+                    assertThat(context).doesNotHaveBean(TenantManager.class);
+                    assertThat(context).doesNotHaveBean(FirebaseRemoteConfig.class);
+                    assertThat(context).doesNotHaveBean(FirebaseProjectManagement.class);
+                });
+    }
+
+    @Test
     void whenContextClosed_thenFirebaseAppsDeleted() {
         new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
@@ -322,6 +369,11 @@ class FirebaseAutoConfigurationTest {
         assertThat(props.getAuth().isEnabled()).isFalse();
         assertThat(props.getMessaging().isEnabled()).isFalse();
         assertThat(props.getFirestore().isEnabled()).isFalse();
+        assertThat(props.getAuth().getTenantManager().isEnabled()).isFalse();
+        assertThat(props.getRemoteConfig().isEnabled()).isFalse();
+        assertThat(props.getProjectManagement().isEnabled()).isFalse();
+        assertThat(FirebaseProperties.builder().build().getRemoteConfig()).isNotNull();
+        assertThat(FirebaseAuthProperties.builder().build().getTenantManager()).isNotNull();
     }
 
     @Configuration(proxyBeanMethods = false)
@@ -348,7 +400,10 @@ class FirebaseAutoConfigurationTest {
                         "firebase.apps.app1.auth.enabled=true",
                         "firebase.apps.app1.messaging.enabled=true",
                         "firebase.apps.app1.storage.bucket=app1-bucket",
-                        "firebase.apps.app1.firestore.enabled=true"
+                        "firebase.apps.app1.firestore.enabled=true",
+                        "firebase.apps.app1.auth.tenant-manager.enabled=true",
+                        "firebase.apps.app1.remote-config.enabled=true",
+                        "firebase.apps.app1.project-management.enabled=true"
                 )
                 .run(context -> {
                     assertThat(context).hasNotFailed();
@@ -358,6 +413,12 @@ class FirebaseAutoConfigurationTest {
                     assertThat(context.getBean("app1FirebaseMessaging")).isSameAs(FirebaseMessaging.getInstance(app1));
                     assertThat(context.getBean("app1StorageClient")).isSameAs(StorageClient.getInstance(app1));
                     assertThat(context).hasBean("app1Firestore");
+                    assertThat(context.getBean("app1TenantManager"))
+                            .isSameAs(FirebaseAuth.getInstance(app1).getTenantManager());
+                    assertThat(context.getBean("app1FirebaseRemoteConfig"))
+                            .isSameAs(FirebaseRemoteConfig.getInstance(app1));
+                    assertThat(context.getBean("app1FirebaseProjectManagement"))
+                            .isSameAs(FirebaseProjectManagement.getInstance(app1));
                     // the default app's beans stay injectable by type
                     var defaultApp = context.getBean("defaultFirebaseApp", FirebaseApp.class);
                     assertThat(context.getBean(FirebaseAuth.class)).isSameAs(FirebaseAuth.getInstance(defaultApp));
@@ -381,6 +442,25 @@ class FirebaseAutoConfigurationTest {
                     assertThat(context).doesNotHaveBean(FirebaseMessaging.class);
                     assertThat(context).doesNotHaveBean(StorageClient.class);
                     assertThat(context).doesNotHaveBean(Firestore.class);
+                    assertThat(context).doesNotHaveBean(TenantManager.class);
+                    assertThat(context).doesNotHaveBean(FirebaseRemoteConfig.class);
+                    assertThat(context).doesNotHaveBean(FirebaseProjectManagement.class);
+                });
+    }
+
+    @Test
+    void whenOnlyNamedAppTenantManagerEnabled_thenTenantManagerWithoutAuthBean() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.app1.project-id=app1-project",
+                        "firebase.apps.app1.auth.tenant-manager.enabled=true"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    assertThat(context).hasBean("app1TenantManager");
+                    assertThat(context).doesNotHaveBean("app1FirebaseAuth");
                 });
     }
 
