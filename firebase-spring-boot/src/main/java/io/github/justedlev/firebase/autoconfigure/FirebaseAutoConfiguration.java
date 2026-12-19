@@ -22,6 +22,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnSingleCandi
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
+import org.springframework.context.annotation.ImportRuntimeHints;
 import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.ResourceLoader;
 
@@ -30,6 +31,7 @@ import static io.github.justedlev.firebase.config.FirebaseConfigurationPropertie
 @AutoConfiguration
 @ConditionalOnBooleanProperty(prefix = PREFIX, value = "enabled", matchIfMissing = true)
 @EnableConfigurationProperties(FirebaseConfigurationProperties.class)
+@ImportRuntimeHints(FirebaseRuntimeHints.class)
 public class FirebaseAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
