@@ -95,6 +95,12 @@
       "description": "Whether to register a Firestore bean.",
       "sourceType": "io.github.justedlev.firebase.FirebaseProperties",
       "defaultValue": false
+    },
+    {
+      "name": "management.health.firebase.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the Firebase health check.",
+      "defaultValue": true
     }
   ],
   "hints": [
