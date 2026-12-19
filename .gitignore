@@ -34,3 +34,6 @@ build/
 
 ### Firebase Emulator ###
 *-debug.log
+
+### Claude Code ###
+.claude/worktrees/
