@@ -17,7 +17,8 @@
   ],
   "exclude-paths": [
     ".github",
-    "docs"
+    "docs",
+    "samples"
   ],
   "plugins": [
     {

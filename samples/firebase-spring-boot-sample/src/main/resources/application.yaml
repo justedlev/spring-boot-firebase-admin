@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: firebase-spring-boot-sample
+
+server:
+  # the Firestore emulator listens on 8080 (see firebase.json)
+  port: 8081
+
+firebase:
+  apps:
+    # Registered as the @Primary FirebaseApp, FirebaseAuth, FirebaseDatabase and Firestore beans
+    default:
+      project-id: ${FIREBASE_PROJECT_ID:demo-firebase-spring-boot}
+      auth:
+        enabled: true
+      db:
+        url: ${FIREBASE_DATABASE_URL:https://demo-firebase-spring-boot-default-rtdb.firebaseio.com}
+      firestore:
+        enabled: true
+    # Registered as the auditFirebaseApp and auditFirestore beans
+    audit:
+      project-id: ${FIREBASE_PROJECT_ID:demo-firebase-spring-boot}
+      firestore:
+        enabled: true

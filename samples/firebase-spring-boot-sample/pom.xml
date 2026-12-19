@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.justedlev</groupId>
+        <artifactId>spring-boot-firebase-admin</artifactId>
+        <version>3.0.5</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>firebase-spring-boot-sample</artifactId>
+    <name>Spring Boot Firebase Admin SDK Sample</name>
+    <description>Runnable sample application for the Firebase Admin SDK starter; never published</description>
+
+    <properties>
+        <!-- never published: keep this module out of deploy, Central publishing, signing, sources and javadoc -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <skipPublishing>true</skipPublishing>
+        <gpg.skip>true</gpg.skip>
+        <maven.source.skip>true</maven.source.skip>
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+        <lombok.delombok.skip>true</lombok.delombok.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.justedlev</groupId>
+            <artifactId>firebase-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
