@@ -120,10 +120,45 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.apps.<app-name>.auth.enabled`                    | Enabling FirebaseAuth bean                                                                    | `false`                                                                   |
 | `firebase.apps.<app-name>.db.enabled`                      | Enabling FirebaseDatabase bean                                                                | `false`                                                                   |
 | `firebase.apps.<app-name>.messaging.enabled`               | Enabling FirebaseMessaging bean                                                               | `false`                                                                   |
+| `firebase.apps.<app-name>.emulator.database-host`          | Realtime Database emulator `host:port`; rewrites the database URL to the emulator, keeping its namespace | -                                                                         |
+| `firebase.apps.<app-name>.emulator.firestore-host`         | Cloud Firestore emulator `host:port`                                                          | -                                                                         |
 
 > [!TIP]
 > When `firebase.apps.<app-name>.database-url` is configured,
 > the `firebase.apps.<app-name>.db.enabled` property is not required.
+
+### 🧪 Firebase Emulator Suite
+
+The Admin SDK switches to the emulators when `FIREBASE_AUTH_EMULATOR_HOST`, `FIREBASE_DATABASE_EMULATOR_HOST` or
+`FIRESTORE_EMULATOR_HOST` are set (`firebase emulators:exec` sets them for you). Use a `demo-` project ID so nothing
+can reach a real project.
+
+The Realtime Database and Firestore emulators can also be set per app through properties, which work with Spring
+profiles and test property sources:
+
+```yaml
+firebase:
+  apps:
+    default:
+      project-id: demo-my-project
+      db:
+        url: https://demo-my-project-default-rtdb.firebaseio.com
+      firestore:
+        enabled: true
+      emulator:
+        database-host: localhost:9000 # connects to http://localhost:9000/?ns=demo-my-project-default-rtdb
+        firestore-host: localhost:8080
+```
+
+A `db.url` that already points at the emulator, such as `http://localhost:9000?ns=demo-my-project-default-rtdb`, works
+too.
+
+| Service           | Environment variable              | Property                  | Notes                                                                                                   |
+|-------------------|-----------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------|
+| Authentication    | `FIREBASE_AUTH_EMULATOR_HOST`     | -                         | The Admin SDK reads only the environment variable, for every app in the JVM; there is no per-app option |
+| Realtime Database | `FIREBASE_DATABASE_EMULATOR_HOST` | `emulator.database-host`  | The property wins when both are set                                                                     |
+| Firestore         | `FIRESTORE_EMULATOR_HOST`         | `emulator.firestore-host` | The property wins when both are set                                                                     |
+| Cloud Storage     | -                                 | -                         | `StorageClient` cannot target the Storage emulator                                                      |
 
 ### 🤝 Contributing
 
