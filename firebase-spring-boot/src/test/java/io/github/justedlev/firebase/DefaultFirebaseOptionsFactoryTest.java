@@ -135,4 +135,46 @@ class DefaultFirebaseOptionsFactoryTest {
         assertThat(props.getEmulator().getDatabaseHost()).isEqualTo("127.0.0.1:9000");
         assertThat(props.getEmulator().getFirestoreHost()).isEqualTo("127.0.0.1:8080");
     }
+
+    @Test
+    void connectionDetailsTakePrecedenceOverEmulatorProperties() {
+        var details = new FirebaseEmulatorConnectionDetails() {
+            @Override
+            public String getDatabaseHost() {
+                return "container:9000";
+            }
+
+            @Override
+            public String getFirestoreHost() {
+                return "container:8080";
+            }
+        };
+        var props = FirebaseProperties.builder()
+                .db(FirebaseDatabaseProperties.builder().url("https://project-default-rtdb.firebaseio.com").build())
+                .emulator(FirebaseEmulatorProperties.builder()
+                        .databaseHost("localhost:9000")
+                        .firestoreHost("localhost:8080")
+                        .build())
+                .build();
+
+        var app = FirebaseApp.initializeApp(
+                new DefaultFirebaseOptionsFactory(p -> credentials, details).create(props), "connection-details");
+
+        assertThat(app.getOptions().getDatabaseUrl()).isEqualTo("http://container:9000/?ns=project-default-rtdb");
+        assertThat(ImplFirebaseTrampolines.getFirestoreOptions(app).getEmulatorHost()).isEqualTo("container:8080");
+    }
+
+    @Test
+    void connectionDetailsWithoutHostsKeepEmulatorProperties() {
+        var props = FirebaseProperties.builder()
+                .emulator(FirebaseEmulatorProperties.builder().firestoreHost("localhost:8080").build())
+                .build();
+
+        var app = FirebaseApp.initializeApp(
+                new DefaultFirebaseOptionsFactory(p -> credentials, new FirebaseEmulatorConnectionDetails() {
+                }).create(props), "empty-connection-details");
+
+        assertThat(app.getOptions().getDatabaseUrl()).isNull();
+        assertThat(ImplFirebaseTrampolines.getFirestoreOptions(app).getEmulatorHost()).isEqualTo("localhost:8080");
+    }
 }
