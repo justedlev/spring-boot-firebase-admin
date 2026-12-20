@@ -20,9 +20,23 @@ import java.util.function.Supplier;
 
 import static io.github.justedlev.firebase.config.FirebaseConfigurationProperties.DEFAULT_APP_NAME;
 
+/**
+ * Registers a {@link FirebaseApp} bean named {@code <key>FirebaseApp} for every entry under {@code firebase.apps},
+ * except {@code default}.
+ * <p>
+ * The registered bean definitions use instance suppliers, which ahead-of-time processing cannot turn into
+ * code. They are therefore marked with {@link #REGISTERED_BY_ATTRIBUTE} and left out of ahead-of-time
+ * processing by {@link FirebaseAppsBeanRegistrationExcludeFilter}; in a native image this post-processor
+ * registers them at runtime instead, from the runtime {@code firebase.apps} properties.
+ */
 @Setter
 @RequiredArgsConstructor
 public class FirebaseAppsBeanDefinitionRegistryPostProcessor implements BeanDefinitionRegistryPostProcessor, EnvironmentAware {
+    /**
+     * Attribute set on every bean definition this post-processor registers.
+     */
+    public static final String REGISTERED_BY_ATTRIBUTE =
+            FirebaseAppsBeanDefinitionRegistryPostProcessor.class.getName() + ".registeredBy";
     private static final String BEAN_NAME_SUFFIX = FirebaseApp.class.getSimpleName();
     private final FirebaseOptionsFactory optionsFactory;
     private FirebaseConfigurationProperties properties;
@@ -49,6 +63,7 @@ public class FirebaseAppsBeanDefinitionRegistryPostProcessor implements BeanDefi
                             firebaseAppFactoryBeanSupplier(entry.getKey(), entry.getValue())
                     ).getBeanDefinition();
                     beanDefinition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, FirebaseApp.class);
+                    beanDefinition.setAttribute(REGISTERED_BY_ATTRIBUTE, Boolean.TRUE);
                     registry.registerBeanDefinition(
                             entry.getKey() + BEAN_NAME_SUFFIX,
                             beanDefinition
