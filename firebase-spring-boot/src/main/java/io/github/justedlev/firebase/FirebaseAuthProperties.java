@@ -10,4 +10,9 @@ import lombok.NoArgsConstructor;
 @lombok.Builder
 public class FirebaseAuthProperties {
     private boolean enabled;
+    /**
+     * Multi-tenancy {@code TenantManager} settings.
+     */
+    @lombok.Builder.Default
+    private TenantManagerProperties tenantManager = new TenantManagerProperties();
 }
