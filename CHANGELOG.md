@@ -16,8 +16,8 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 * add failure analyzers for common Firebase startup errors ([7b0dc5c](https://github.com/justedlev/spring-boot-firebase-admin/commit/7b0dc5cefa7a7691af8cca7e4629789aaf80b129)), refs [#143](https://github.com/justedlev/spring-boot-firebase-admin/issues/143)
 * add opt-in Remote Config, Project Management and TenantManager beans ([f75f780](https://github.com/justedlev/spring-boot-firebase-admin/commit/f75f780b70b1e1b0010286ced0f360e79fa035bc))
 * add opt-in Remote Config, Project Management and TenantManager beans ([f98c6be](https://github.com/justedlev/spring-boot-firebase-admin/commit/f98c6bec39294576517abec5e9421afd7152f8dc)), refs [#142](https://github.com/justedlev/spring-boot-firebase-admin/issues/142)
-* add Testcontainers @ServiceConnection support for the Firebase Emulator Suite ([dcda545](https://github.com/justedlev/spring-boot-firebase-admin/commit/dcda545ea31a04adf244559970b47d68020a6711))
-* add Testcontainers @ServiceConnection support for the Firebase Emulator Suite ([07ebd42](https://github.com/justedlev/spring-boot-firebase-admin/commit/07ebd4278475a75200af43037c92473dcca6e57b)), refs [#144](https://github.com/justedlev/spring-boot-firebase-admin/issues/144)
+* add Testcontainers `@ServiceConnection` support for the Firebase Emulator Suite ([dcda545](https://github.com/justedlev/spring-boot-firebase-admin/commit/dcda545ea31a04adf244559970b47d68020a6711))
+* add Testcontainers `@ServiceConnection` support for the Firebase Emulator Suite ([07ebd42](https://github.com/justedlev/spring-boot-firebase-admin/commit/07ebd4278475a75200af43037c92473dcca6e57b)), refs [#144](https://github.com/justedlev/spring-boot-firebase-admin/issues/144)
 * authenticate requests with Firebase ID tokens via Spring Security ([625c8f3](https://github.com/justedlev/spring-boot-firebase-admin/commit/625c8f3dbfd700ee337b721d04d8fb8a65cc6f63))
 * authenticate requests with Firebase ID tokens via Spring Security ([152dbbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/152dbbe7822761ff11d32636bbbd9a551a074fd3)), refs [#140](https://github.com/justedlev/spring-boot-firebase-admin/issues/140)
 * configure Realtime Database and Firestore emulator hosts via properties ([b009aef](https://github.com/justedlev/spring-boot-firebase-admin/commit/b009aefa030ccc660a12b58d5bd5ef9d93e0cd20))
@@ -30,8 +30,8 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 * declare nullable Firebase properties in resource server config ([51f58a4](https://github.com/justedlev/spring-boot-firebase-admin/commit/51f58a4a69bbc58d81158a795aba91488b0ff2ce))
 * declare nullable Firebase properties in resource server config ([8799a82](https://github.com/justedlev/spring-boot-firebase-admin/commit/8799a821bbfe998f06c464b8db80c19174d748aa))
-* mark the optional Firebase properties as @Nullable for NullAway ([7c215f1](https://github.com/justedlev/spring-boot-firebase-admin/commit/7c215f1c5f03073b29aa0f56504a0c2daf296983))
-* mark the optional Firebase properties as @Nullable for NullAway ([e55e85f](https://github.com/justedlev/spring-boot-firebase-admin/commit/e55e85fd49f6497f5d505844176109da2f52cdca))
+* mark the optional Firebase properties as `@Nullable` for NullAway ([7c215f1](https://github.com/justedlev/spring-boot-firebase-admin/commit/7c215f1c5f03073b29aa0f56504a0c2daf296983))
+* mark the optional Firebase properties as `@Nullable` for NullAway ([e55e85f](https://github.com/justedlev/spring-boot-firebase-admin/commit/e55e85fd49f6497f5d505844176109da2f52cdca))
 
 
 ### 🧪 Tests
@@ -65,8 +65,8 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### 🐛 Bug Fixes
 
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 ([ffe4284](https://github.com/justedlev/spring-boot-firebase-admin/commit/ffe4284d4660e84dc2e48dd5d0fb440f7db03eb2))
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 ([fdbcfcb](https://github.com/justedlev/spring-boot-firebase-admin/commit/fdbcfcb90d9337246497e575cac119cdd1a8f1a8)), refs [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 ([ffe4284](https://github.com/justedlev/spring-boot-firebase-admin/commit/ffe4284d4660e84dc2e48dd5d0fb440f7db03eb2))
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 ([fdbcfcb](https://github.com/justedlev/spring-boot-firebase-admin/commit/fdbcfcb90d9337246497e575cac119cdd1a8f1a8)), refs [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
 
 ## [3.0.3](https://github.com/justedlev/spring-boot-firebase-admin/compare/v3.0.2...v3.0.3) (2026-12-13)
 
@@ -234,7 +234,7 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### ♻️ Refactoring
 
-* add `[@lombok](https://github.com/lombok).Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
+* add `@lombok.Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
 * **config:** change primitive to wrapper ([30322bb](https://github.com/justedlev/spring-boot-firebase-admin/commit/30322bb75c27b041a919499fab2c96d04fa18811))
 * **config:** improve code ([570ae7f](https://github.com/justedlev/spring-boot-firebase-admin/commit/570ae7fd8f296ad1764b3802250f9a0e2adf5edd))
 * **config:** remove unused `io.github.justedlev.firebase.config.FirebaseConfigurationProperties#setDefaultApp` method ([000fcbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/000fcbecfce9424ebe8db84b43eb9bb28158b6ff))
@@ -301,7 +301,7 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### ♻️ Refactoring
 
-* add `[@lombok](https://github.com/lombok).Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
+* add `@lombok.Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
 * **config:** improve code ([570ae7f](https://github.com/justedlev/spring-boot-firebase-admin/commit/570ae7fd8f296ad1764b3802250f9a0e2adf5edd))
 * **config:** remove unused `io.github.justedlev.firebase.config.FirebaseConfigurationProperties#setDefaultApp` method ([000fcbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/000fcbecfce9424ebe8db84b43eb9bb28158b6ff))
 * **config:** rename .imports ([1053e86](https://github.com/justedlev/spring-boot-firebase-admin/commit/1053e863c8b4f0e8abc1e58a445afa8bebca6190))
