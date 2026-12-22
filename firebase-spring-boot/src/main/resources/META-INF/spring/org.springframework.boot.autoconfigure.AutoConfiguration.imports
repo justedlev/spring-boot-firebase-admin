@@ -1,2 +1,3 @@
 io.github.justedlev.firebase.autoconfigure.FirebaseAutoConfiguration
+io.github.justedlev.firebase.autoconfigure.FirebaseResourceServerAutoConfiguration
 io.github.justedlev.firebase.autoconfigure.FirebaseHealthContributorAutoConfiguration
