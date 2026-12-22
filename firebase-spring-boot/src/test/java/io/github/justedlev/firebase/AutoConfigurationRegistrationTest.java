@@ -1,6 +1,7 @@
 package io.github.justedlev.firebase;
 
 import io.github.justedlev.firebase.autoconfigure.FirebaseAutoConfiguration;
+import io.github.justedlev.firebase.autoconfigure.FirebaseResourceServerAutoConfiguration;
 import io.github.justedlev.firebase.autoconfigure.FirebaseHealthContributorAutoConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -13,7 +14,10 @@ class AutoConfigurationRegistrationTest {
     void firebaseAutoConfigurationIsDiscoverable() {
         var candidates = ImportCandidates.load(AutoConfiguration.class, getClass().getClassLoader());
 
-        assertThat(candidates).contains(FirebaseAutoConfiguration.class.getName());
+        assertThat(candidates).contains(
+                FirebaseAutoConfiguration.class.getName(),
+                FirebaseResourceServerAutoConfiguration.class.getName()
+        );
     }
 
     @Test

@@ -38,6 +38,7 @@ defaults, and flexible credential management.
 - ✅ Modular and extensible design
 - ✅ Works with multi-module Spring Boot projects
 - ✅ Minimal configuration required
+- ✅ Opt-in Spring Security support: authenticate requests with Firebase ID tokens
 - ✅ Actuator health check per `FirebaseApp` (see [Health check](#-health-check))
 
 ### 📦 Usage
@@ -91,6 +92,11 @@ public class DemoController {
 }
 ```
 
+> [!TIP]
+> Common startup errors (a missing or invalid `credentials` resource, unavailable Application Default Credentials, or
+> one app name configured differently in two open contexts) are reported by Spring Boot failure analyzers that name
+> the property to fix.
+
 ### 🔁 Multiple application contexts
 
 Firebase app names are global to the JVM. Application contexts that are open at the same time, such as cached test
@@ -121,11 +127,142 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.apps.<app-name>.auth.enabled`                    | Enabling FirebaseAuth bean                                                                    | `false`                                                                   |
 | `firebase.apps.<app-name>.db.enabled`                      | Enabling FirebaseDatabase bean                                                                | `false`                                                                   |
 | `firebase.apps.<app-name>.messaging.enabled`               | Enabling FirebaseMessaging bean                                                               | `false`                                                                   |
+| `firebase.apps.<app-name>.emulator.database-host`          | Realtime Database emulator `host:port`; rewrites the database URL to the emulator, keeping its namespace | -                                                                         |
+| `firebase.apps.<app-name>.emulator.firestore-host`         | Cloud Firestore emulator `host:port`                                                          | -                                                                         |
+| `firebase.resource-server.enabled`                         | Register a `JwtDecoder` that accepts Firebase ID tokens, see [Spring Security](#-spring-security) | `false`                                                                   |
+| `firebase.resource-server.project-id`                      | Firebase project whose ID tokens are accepted                                                 | `firebase.apps.default.project-id`                                        |
+| `firebase.resource-server.check-revoked`                   | Also reject revoked tokens and disabled users; calls Firebase Auth on every request           | `false`                                                                   |
 | `management.health.firebase.enabled`                       | Enable the Firebase health contributor                                                        | `true`                                                                    |
 
 > [!TIP]
 > When `firebase.apps.<app-name>.database-url` is configured,
 > the `firebase.apps.<app-name>.db.enabled` property is not required.
+
+### 🧪 Firebase Emulator Suite
+
+The Admin SDK switches to the emulators when `FIREBASE_AUTH_EMULATOR_HOST`, `FIREBASE_DATABASE_EMULATOR_HOST` or
+`FIRESTORE_EMULATOR_HOST` are set (`firebase emulators:exec` sets them for you). Use a `demo-` project ID so nothing
+can reach a real project.
+
+The Realtime Database and Firestore emulators can also be set per app through properties, which work with Spring
+profiles and test property sources:
+
+```yaml
+firebase:
+  apps:
+    default:
+      project-id: demo-my-project
+      db:
+        url: https://demo-my-project-default-rtdb.firebaseio.com
+      firestore:
+        enabled: true
+      emulator:
+        database-host: localhost:9000 # connects to http://localhost:9000/?ns=demo-my-project-default-rtdb
+        firestore-host: localhost:8080
+```
+
+A `db.url` that already points at the emulator, such as `http://localhost:9000?ns=demo-my-project-default-rtdb`, works
+too.
+
+| Service           | Environment variable              | Property                  | Notes                                                                                                   |
+|-------------------|-----------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------|
+| Authentication    | `FIREBASE_AUTH_EMULATOR_HOST`     | -                         | The Admin SDK reads only the environment variable, for every app in the JVM; there is no per-app option |
+| Realtime Database | `FIREBASE_DATABASE_EMULATOR_HOST` | `emulator.database-host`  | The property wins when both are set                                                                     |
+| Firestore         | `FIRESTORE_EMULATOR_HOST`         | `emulator.firestore-host` | The property wins when both are set                                                                     |
+| Cloud Storage     | -                                 | -                         | `StorageClient` cannot target the Storage emulator                                                      |
+
+#### 🐳 Testcontainers
+
+`firebase-spring-boot-testcontainers` runs the Authentication, Realtime Database and Firestore emulators in Docker and
+connects the starter to them through `@ServiceConnection`, with no Firebase CLI or environment variables needed:
+
+<!-- x-release-please-start-version -->
+
+### 🔐 Spring Security
+
+To authenticate requests with Firebase ID tokens (`Authorization: Bearer <id-token>`), add Spring Boot's OAuth2
+resource server starter and enable the decoder:
+
+```xml
+
+<dependency>
+    <groupId>io.github.justedlev</groupId>
+    <artifactId>firebase-spring-boot-testcontainers</artifactId>
+    <version>2.0.6</version>
+    <scope>test</scope>
+</dependency>
+```
+
+<!-- x-release-please-end -->
+
+```java
+@SpringBootTest(properties = {
+        "firebase.apps.default.project-id=demo-my-project",
+        "firebase.apps.default.db.url=https://demo-my-project-default-rtdb.firebaseio.com",
+        "firebase.apps.default.auth.enabled=true",
+        "firebase.apps.default.firestore.enabled=true"
+})
+@Testcontainers
+class MyFirebaseTests {
+    @Container
+    @ServiceConnection
+    static FirebaseEmulatorContainer firebase = new FirebaseEmulatorContainer();
+}
+```
+
+The container's hosts apply to every app the starter creates and take precedence over the `emulator.*` properties.
+
+- There is no official emulator image. The container defaults to a pinned tag of the community
+  [`andreysenov/firebase-tools`](https://github.com/AndreySenov/firebase-tools-docker) image. To use another image that
+  provides the `firebase` CLI and the emulators, pass
+  `DockerImageName.parse("...").asCompatibleSubstituteFor(FirebaseEmulatorContainer.DEFAULT_IMAGE_NAME)`.
+- The emulators accept any project ID (use a `demo-` one) and allow all reads and writes unless `withDatabaseRules` or
+  `withFirestoreRules` set security rules.
+- Authentication: the Admin SDK reads the emulator host only process-wide, so while the context is open every
+  `FirebaseAuth` in the JVM uses the container, and in emulator mode it accepts unsigned ID tokens. Avoid two open
+  contexts connected to different containers.
+- A `FirestoreEmulatorContainer` from the Testcontainers GCloud module (`org.testcontainers:gcloud`, Google's Cloud SDK
+  image) works with `@ServiceConnection` too, for Firestore only.
+- Use one emulator container per application context.
+- To connect without a container, or from a custom `FirebaseOptionsFactory`, define or inject a
+  `FirebaseEmulatorConnectionDetails` bean.
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+</dependency>
+```
+
+```yaml
+firebase:
+  resource-server:
+    enabled: true
+  apps:
+    default:
+      project-id: <your-project-id>
+```
+
+This registers a `JwtDecoder` that checks the token's signature against Google's public keys, and checks
+the claims as the [Firebase documentation](https://firebase.google.com/docs/auth/admin/verify-id-tokens#verify_id_tokens_using_a_third-party_jwt_library)
+requires: issuer and audience match the project, the token has not expired, and `sub` is not empty. Verifying
+tokens needs no credentials, so `firebase.resource-server.project-id` can be set without configuring any app.
+
+Without your own `SecurityFilterChain`, Spring Boot then requires a valid token on every request. With one, enable
+it there:
+
+```java
+http.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+```
+
+The authenticated principal is a `Jwt` whose subject is the Firebase user ID. To turn custom claims into
+authorities, use Spring Boot's properties, for example
+`spring.security.oauth2.resourceserver.jwt.authorities-claim-name=roles`.
+
+`firebase.resource-server.check-revoked=true` also rejects revoked tokens and tokens of disabled users. It calls
+the Firebase Auth backend on every request and requires the default app's `FirebaseAuth` bean
+(`firebase.apps.default.auth.enabled=true`) for the same project.
+
+> [!NOTE]
+> The Auth emulator issues unsigned tokens, which this decoder rejects. Declare your own `JwtDecoder` bean
+> when testing against the emulator; the Firebase decoder backs off when one exists.
 
 ### 🩺 Health check
 
