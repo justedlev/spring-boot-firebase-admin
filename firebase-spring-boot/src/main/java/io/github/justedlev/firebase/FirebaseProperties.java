@@ -46,4 +46,9 @@ public class FirebaseProperties {
      */
     @lombok.Builder.Default
     private FirebaseProjectManagementProperties projectManagement = new FirebaseProjectManagementProperties();
+    /**
+     * Firebase Emulator Suite hosts.
+     */
+    @lombok.Builder.Default
+    private FirebaseEmulatorProperties emulator = new FirebaseEmulatorProperties();
 }

@@ -1,16 +1,20 @@
 package io.github.justedlev.firebase;
 
+import com.google.cloud.firestore.FirestoreOptions;
 import com.google.firebase.FirebaseOptions;
+import com.google.firebase.database.util.EmulatorHelper;
+import org.springframework.lang.Nullable;
 import org.springframework.boot.context.properties.PropertyMapper;
+import org.springframework.util.StringUtils;
 
 public record DefaultFirebaseOptionsFactory(FirebaseCredentialsFactory credsFactory) implements FirebaseOptionsFactory {
     @Override
     public FirebaseOptions create(FirebaseProperties properties) {
         var mapper = PropertyMapper.get().alwaysApplyingWhenNonNull();
         var ops = FirebaseOptions.builder();
+        var emulator = properties.getEmulator();
         mapper.from(properties.getDatabaseAuthVariableOverride()).to(ops::setDatabaseAuthVariableOverride);
-        mapper.from(properties.getDb())
-                .as(FirebaseDatabaseProperties::getUrl)
+        mapper.from(databaseUrl(properties.getDb().getUrl(), emulator.getDatabaseHost()))
                 .whenHasText()
                 .to(ops::setDatabaseUrl);
         mapper.from(properties.getProjectId()).to(ops::setProjectId);
@@ -23,6 +27,34 @@ public record DefaultFirebaseOptionsFactory(FirebaseCredentialsFactory credsFact
         mapper.from(properties.getConnectTimeout()).to(ops::setConnectTimeout);
         mapper.from(properties.getReadTimeout()).to(ops::setReadTimeout);
         mapper.from(properties.getWriteTimeout()).to(ops::setWriteTimeout);
+        mapper.from(emulator.getFirestoreHost())
+                .whenHasText()
+                .as(host -> firestoreEmulatorOptions(host, properties.getProjectId()))
+                .to(ops::setFirestoreOptions);
         return ops.build();
+    }
+
+    /**
+     * Applies the Realtime Database emulator host the same way the SDK applies {@code FIREBASE_DATABASE_EMULATOR_HOST}:
+     * an emulator URL ({@code http://host:port/?ns=<namespace>}) carrying the namespace of the configured URL. The SDK
+     * connects to such URLs with emulator credentials.
+     */
+    private static @Nullable String databaseUrl(@Nullable String url, @Nullable String emulatorHost) {
+        if (!StringUtils.hasText(emulatorHost)) {
+            return url;
+        }
+        return EmulatorHelper.getEmulatorUrl(StringUtils.hasText(url) ? url : null, emulatorHost);
+    }
+
+    /**
+     * {@code FirestoreClient} keeps the emulator host of these options when it applies the app's credentials and
+     * project ID, and {@code FirestoreOptions} then switches to a plaintext channel with emulator credentials.
+     */
+    private static FirestoreOptions firestoreEmulatorOptions(String host, @Nullable String projectId) {
+        var builder = FirestoreOptions.newBuilder().setEmulatorHost(host);
+        if (StringUtils.hasText(projectId)) {
+            builder.setProjectId(projectId);
+        }
+        return builder.build();
     }
 }
