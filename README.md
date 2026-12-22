@@ -90,6 +90,11 @@ public class DemoController {
 }
 ```
 
+> [!TIP]
+> Common startup errors (a missing or invalid `credentials` resource, unavailable Application Default Credentials, or
+> one app name configured differently in two open contexts) are reported by Spring Boot failure analyzers that name
+> the property to fix.
+
 ### 🔁 Multiple application contexts
 
 Firebase app names are global to the JVM. Application contexts that are open at the same time, such as cached test
