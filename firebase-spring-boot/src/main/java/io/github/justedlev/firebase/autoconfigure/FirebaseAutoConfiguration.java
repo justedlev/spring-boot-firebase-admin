@@ -13,10 +13,12 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.github.justedlev.firebase.DefaultFirebaseCredentialsFactory;
 import io.github.justedlev.firebase.DefaultFirebaseOptionsFactory;
 import io.github.justedlev.firebase.FirebaseCredentialsFactory;
+import io.github.justedlev.firebase.FirebaseEmulatorConnectionDetails;
 import io.github.justedlev.firebase.FirebaseOptionsFactory;
 import io.github.justedlev.firebase.config.FirebaseAppFactoryBean;
 import io.github.justedlev.firebase.config.FirebaseAppsBeanDefinitionRegistryPostProcessor;
 import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
@@ -41,9 +43,22 @@ public class FirebaseAutoConfiguration {
     }
 
     @Bean
+    FirebaseAuthEmulatorHostRegistrar firebaseAuthEmulatorHostRegistrar(
+            ObjectProvider<FirebaseEmulatorConnectionDetails> emulatorConnectionDetails) {
+        return new FirebaseAuthEmulatorHostRegistrar(emulatorConnectionDetails.getIfAvailable());
+    }
+
+    /**
+     * Takes the {@link FirebaseAuthEmulatorHostRegistrar} so that the Authentication emulator host is in place before
+     * any app is created.
+     */
+    @Bean
     @ConditionalOnMissingBean
-    public FirebaseOptionsFactory defaultFirebaseOptionsFactory(FirebaseCredentialsFactory credentialsFactory) {
-        return new DefaultFirebaseOptionsFactory(credentialsFactory);
+    public FirebaseOptionsFactory defaultFirebaseOptionsFactory(
+            FirebaseCredentialsFactory credentialsFactory,
+            ObjectProvider<FirebaseEmulatorConnectionDetails> emulatorConnectionDetails,
+            FirebaseAuthEmulatorHostRegistrar authEmulatorHostRegistrar) {
+        return new DefaultFirebaseOptionsFactory(credentialsFactory, emulatorConnectionDetails.getIfAvailable());
     }
 
     @Bean
