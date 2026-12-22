@@ -55,7 +55,7 @@ defaults, and flexible credential management.
 <dependency>
     <groupId>io.github.justedlev</groupId>
     <artifactId>firebase-spring-boot-starter</artifactId>
-    <version>2.0.6</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
@@ -194,7 +194,7 @@ resource server starter and enable the decoder:
 <dependency>
     <groupId>io.github.justedlev</groupId>
     <artifactId>firebase-spring-boot-testcontainers</artifactId>
-    <version>2.0.6</version>
+    <version>2.1.0</version>
     <scope>test</scope>
 </dependency>
 ```
