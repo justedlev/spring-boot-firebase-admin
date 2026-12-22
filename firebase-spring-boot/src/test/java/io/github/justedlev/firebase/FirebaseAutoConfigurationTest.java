@@ -10,6 +10,7 @@ import com.google.firebase.cloud.StorageClient;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
 import io.github.justedlev.firebase.autoconfigure.FirebaseAutoConfiguration;
+import io.github.justedlev.firebase.config.FirebaseAppConflictException;
 import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
 import io.github.justedlev.firebase.config.FirebaseTestConfiguration;
 import org.junit.jupiter.api.AfterEach;
@@ -188,6 +189,7 @@ class FirebaseAutoConfigurationTest {
                 runner.withPropertyValues("firebase.apps.default.project-id=second-project").run(second -> {
                     assertThat(second).hasFailed();
                     assertThat(NestedExceptionUtils.getMostSpecificCause(second.getStartupFailure()))
+                            .isInstanceOf(FirebaseAppConflictException.class)
                             .hasMessageContaining("[DEFAULT]")
                             .hasMessageContaining("different properties");
                 }));

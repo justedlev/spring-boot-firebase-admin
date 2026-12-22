@@ -1,0 +1,3 @@
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+io.github.justedlev.firebase.diagnostics.FirebaseAppConflictFailureAnalyzer,\
+io.github.justedlev.firebase.diagnostics.FirebaseCredentialsFailureAnalyzer
