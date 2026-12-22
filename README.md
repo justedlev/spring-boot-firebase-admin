@@ -32,6 +32,9 @@ defaults, and flexible credential management.
   - FirebaseAuth
   - FirebaseDatabase
   - FirebaseMessaging
+  - TenantManager (opt-in)
+  - FirebaseRemoteConfig (opt-in)
+  - FirebaseProjectManagement (opt-in)
 - ✅ Supports multiple credential sources:
   - classpath
   - filesystem
@@ -131,6 +134,9 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.resource-server.project-id`                      | Firebase project whose ID tokens are accepted                                                 | `firebase.apps.default.project-id`                                        |
 | `firebase.resource-server.check-revoked`                   | Also reject revoked tokens and disabled users; calls Firebase Auth on every request           | `false`                                                                   |
 | `management.health.firebase.enabled`                       | Enable the Firebase health contributor                                                        | `true`                                                                    |
+| `firebase.apps.default.auth.tenant-manager.enabled`        | Enabling TenantManager bean (works without `auth.enabled`)                                    | `false`                                                                   |
+| `firebase.apps.default.remote-config.enabled`              | Enabling FirebaseRemoteConfig bean                                                            | `false`                                                                   |
+| `firebase.apps.default.project-management.enabled`         | Enabling FirebaseProjectManagement bean                                                       | `false`                                                                   |
 
 > [!TIP]
 > When `firebase.apps.<app-name>.database-url` is configured,
