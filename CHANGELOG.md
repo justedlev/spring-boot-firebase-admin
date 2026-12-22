@@ -10,8 +10,8 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### 🐛 Bug Fixes
 
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 ([1894e75](https://github.com/justedlev/spring-boot-firebase-admin/commit/1894e7508b724ba499e4036e212e231b79b28d21)), closes [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 (1.x) ([896d943](https://github.com/justedlev/spring-boot-firebase-admin/commit/896d9436e04e56f75da3bba34e00a58430bdce5b))
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 ([1894e75](https://github.com/justedlev/spring-boot-firebase-admin/commit/1894e7508b724ba499e4036e212e231b79b28d21)), closes [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 (1.x) ([896d943](https://github.com/justedlev/spring-boot-firebase-admin/commit/896d9436e04e56f75da3bba34e00a58430bdce5b))
 
 ## [1.0.3](https://github.com/justedlev/spring-boot-firebase-admin/compare/v1.0.2...v1.0.3) (2026-12-14)
 
@@ -86,7 +86,7 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### ♻️ Refactoring
 
-* add `[@lombok](https://github.com/lombok).Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
+* add `@lombok.Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
 * **config:** improve code ([570ae7f](https://github.com/justedlev/spring-boot-firebase-admin/commit/570ae7fd8f296ad1764b3802250f9a0e2adf5edd))
 * **config:** remove unused `io.github.justedlev.firebase.config.FirebaseConfigurationProperties#setDefaultApp` method ([000fcbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/000fcbecfce9424ebe8db84b43eb9bb28158b6ff))
 * **config:** rename .imports ([1053e86](https://github.com/justedlev/spring-boot-firebase-admin/commit/1053e863c8b4f0e8abc1e58a445afa8bebca6190))
