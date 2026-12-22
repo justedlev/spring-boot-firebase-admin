@@ -37,6 +37,16 @@ public class FirebaseProperties {
     @lombok.Builder.Default
     private FirestoreProperties firestore = new FirestoreProperties();
     /**
+     * Remote Config settings.
+     */
+    @lombok.Builder.Default
+    private FirebaseRemoteConfigProperties remoteConfig = new FirebaseRemoteConfigProperties();
+    /**
+     * Project Management settings.
+     */
+    @lombok.Builder.Default
+    private FirebaseProjectManagementProperties projectManagement = new FirebaseProjectManagementProperties();
+    /**
      * Firebase Emulator Suite hosts.
      */
     @lombok.Builder.Default
