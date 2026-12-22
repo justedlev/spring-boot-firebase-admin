@@ -49,6 +49,22 @@ It follows:
 * Cover auto-configuration logic
 * Use `ApplicationContextRunner` where applicable
 
+### Integration tests
+
+Integration tests (`*IT.java`) live in `firebase-spring-boot-testcontainers`. They start a real Spring Boot context
+against the [Firebase Emulator Suite](https://firebase.google.com/docs/emulator-suite) (Auth, Realtime Database,
+Firestore) in a `FirebaseEmulatorContainer`, so they only need Docker:
+
+```bash
+./mvnw verify -Pit
+```
+
+The container runs with the deny-all security rules in `emulator/`, which checks that the apps connect as emulator
+admins. The `demo-` project ID guarantees nothing reaches a real Firebase project.
+
+The Java Admin SDK cannot point `StorageClient` at the Storage emulator, so Cloud Storage is only covered by unit
+tests.
+
 ## 🧾 Commit Guidelines
 
 This project uses **[Conventional Commits](https://www.conventionalcommits.org)**.

@@ -34,3 +34,24 @@ jobs:
 
       - name: Build and test
         run: ./mvnw -B verify
+
+  integration-test:
+    name: Integration tests (Firebase Emulator Suite)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Prepare mvnw
+        run: chmod +x ./mvnw
+
+      # The emulators run in a Testcontainers container; the runner provides Docker
+      - name: Run integration tests
+        run: ./mvnw -B verify -Pit
