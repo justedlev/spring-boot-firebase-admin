@@ -39,6 +39,7 @@ defaults, and flexible credential management.
 - ✅ Works with multi-module Spring Boot projects
 - ✅ Minimal configuration required
 - ✅ Opt-in Spring Security support: authenticate requests with Firebase ID tokens
+- ✅ Actuator health check per `FirebaseApp` (see [Health check](#-health-check))
 
 ### 📦 Usage
 
@@ -129,6 +130,7 @@ closes. Configuring the same app name with different properties in two open cont
 | `firebase.resource-server.enabled`                         | Register a `JwtDecoder` that accepts Firebase ID tokens, see [Spring Security](#-spring-security) | `false`                                                                   |
 | `firebase.resource-server.project-id`                      | Firebase project whose ID tokens are accepted                                                 | `firebase.apps.default.project-id`                                        |
 | `firebase.resource-server.check-revoked`                   | Also reject revoked tokens and disabled users; calls Firebase Auth on every request           | `false`                                                                   |
+| `management.health.firebase.enabled`                       | Enable the Firebase health contributor                                                        | `true`                                                                    |
 
 > [!TIP]
 > When `firebase.apps.<app-name>.database-url` is configured,
@@ -180,6 +182,19 @@ the Firebase Auth backend on every request and requires the default app's `Fireb
 > [!NOTE]
 > The Auth emulator issues unsigned tokens, which this decoder rejects. Declare your own `JwtDecoder` bean
 > when testing against the emulator; the Firebase decoder backs off when one exists.
+
+### 🩺 Health check
+
+With Spring Boot Actuator (`spring-boot-starter-actuator`) on the classpath, a `firebase` health contributor reports one
+entry per `FirebaseApp` bean, keyed by bean name, e.g. `/actuator/health/firebase/defaultFirebaseApp`. Each entry is
+`UP` when the app's credentials can obtain an access token, and shows the app name and project ID as details; tokens
+and credentials are never included.
+
+The check reuses a cached token while it is valid and contacts the Google token endpoint only after it expires, so a
+revoked key shows up within the token lifetime (about an hour). It does not call Firestore, the Realtime Database or
+other services: those calls are billed, need data-access permissions and would make frequent probes slow. Add your own
+`HealthIndicator` if you need such a check. With `FIREBASE_AUTH_EMULATOR_HOST` set, the SDK uses emulator
+credentials, so the check reports `UP`. Disable the contributor with `management.health.firebase.enabled=false`.
 
 ### 🤝 Contributing
 
