@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 This project uses **[Conventional Commits](https://www.conventionalcommits.org/)** and is powered by *
 *[release-please](https://github.com/googleapis/release-please)**.
 
+## [2.1.0](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.6...v2.1.0) (2026-12-22)
+
+
+### 🚀 Features
+
+* add Actuator health contributor for Firebase apps ([afb042b](https://github.com/justedlev/spring-boot-firebase-admin/commit/afb042b2d11ba910b337fda40eaef57a760ad915))
+* add Actuator health contributor for Firebase apps (2.x) ([b5e3844](https://github.com/justedlev/spring-boot-firebase-admin/commit/b5e384439e0c632ea11f2857c12438744dd99d3c))
+* add failure analyzers for common Firebase startup errors ([dc7ce00](https://github.com/justedlev/spring-boot-firebase-admin/commit/dc7ce00d11c3ea4ddd53f100440162dcd10134d1))
+* add failure analyzers for common Firebase startup errors (2.x) ([06985e1](https://github.com/justedlev/spring-boot-firebase-admin/commit/06985e143a53ae43fb69ae39c1674befcae7cebd))
+* add opt-in Remote Config, Project Management and TenantManager beans ([07c82f0](https://github.com/justedlev/spring-boot-firebase-admin/commit/07c82f0008de1055bf376946067a9b4d950133bc))
+* add opt-in Remote Config, Project Management and TenantManager beans (2.x) ([da55281](https://github.com/justedlev/spring-boot-firebase-admin/commit/da55281f33876e92c90bd7fea8713aa1c0dd6dbd))
+* add Testcontainers `@ServiceConnection` support for the Firebase Emulator Suite ([f79153a](https://github.com/justedlev/spring-boot-firebase-admin/commit/f79153ac125a391d71a0bd7d1410877883e95f9d))
+* add Testcontainers `@ServiceConnection` support for the Firebase Emulator Suite (2.x) ([f87259a](https://github.com/justedlev/spring-boot-firebase-admin/commit/f87259a05906023a7d9388cba4f159182e72e474))
+* authenticate requests with Firebase ID tokens via Spring Security ([1992805](https://github.com/justedlev/spring-boot-firebase-admin/commit/1992805cc794a63837017c46283332cf1fa60f82))
+* authenticate requests with Firebase ID tokens via Spring Security (2.x) ([4947784](https://github.com/justedlev/spring-boot-firebase-admin/commit/4947784f2d7c9dda9388d8f3fc29f074c2138f23))
+* configure Realtime Database and Firestore emulator hosts via properties ([f76d6d9](https://github.com/justedlev/spring-boot-firebase-admin/commit/f76d6d976b81b57c96aa205c7f374cf555d9a21a))
+* configure Realtime Database and Firestore emulator hosts via properties (2.x) ([381a2ba](https://github.com/justedlev/spring-boot-firebase-admin/commit/381a2ba37e9552b2c119ca39034a1506723d4e1c))
+* support GraalVM native images ([e3cbfce](https://github.com/justedlev/spring-boot-firebase-admin/commit/e3cbfce77031b7b5f05fef2ea6467b7a1cd9720b))
+* support GraalVM native images (2.x) ([796e84d](https://github.com/justedlev/spring-boot-firebase-admin/commit/796e84d575474487b174edf70a619f30a49fcfa9))
+
+
+### 📚 Documentation
+
+* wrap annotation names in backticks in the 2.x changelog ([92e2067](https://github.com/justedlev/spring-boot-firebase-admin/commit/92e2067415a2787f2196280c9a9552cc23ad8564))
+* wrap annotation names in backticks in the changelog ([9e67596](https://github.com/justedlev/spring-boot-firebase-admin/commit/9e67596ef4c139723412c6c16beedcb6f8592155))
+
+
+### ⚙️ Build
+
+* define the maven-failsafe-plugin version for the it profile ([419d12d](https://github.com/justedlev/spring-boot-firebase-admin/commit/419d12d989f8a07b708ebe307f5aaff3ce140657))
+
 ## [2.0.6](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.5...v2.0.6) (2026-12-16)
 
 
