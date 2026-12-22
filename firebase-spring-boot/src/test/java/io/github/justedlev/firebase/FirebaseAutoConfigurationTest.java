@@ -2,11 +2,17 @@ package io.github.justedlev.firebase;
 
 import com.google.cloud.firestore.Firestore;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.internal.FirebaseProcessEnvironment;
+import com.google.firebase.ImplFirebaseTrampolines;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.projectmanagement.FirebaseProjectManagement;
+import com.google.firebase.auth.multitenancy.TenantManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.cloud.StorageClient;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
 import io.github.justedlev.firebase.autoconfigure.FirebaseAutoConfiguration;
+import io.github.justedlev.firebase.config.FirebaseAppConflictException;
 import io.github.justedlev.firebase.config.FirebaseConfigurationProperties;
 import io.github.justedlev.firebase.config.FirebaseTestConfiguration;
 import org.junit.jupiter.api.AfterEach;
@@ -217,6 +223,7 @@ class FirebaseAutoConfigurationTest {
         runner.withPropertyValues("firebase.apps.default.project-id=first-project").run(first ->
                 runner.withPropertyValues("firebase.apps.default.project-id=second-project").run(second ->
                         assertThat(second).hasFailed().getFailure().rootCause()
+                                .isInstanceOf(FirebaseAppConflictException.class)
                                 .hasMessageContaining("[DEFAULT]")
                                 .hasMessageContaining("different properties")));
 
@@ -237,6 +244,105 @@ class FirebaseAutoConfigurationTest {
                     assertThat(context).hasNotFailed();
                     assertThat(context).doesNotHaveBean(FirebaseDatabase.class);
                     assertThat(context).doesNotHaveBean(StorageClient.class);
+                });
+    }
+
+    @Test
+    void emulatorConnectionDetailsApplyToAllAppsAndAuthWhileContextIsOpen() {
+        var authHost = "container-auth:9099";
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withBean(FirebaseEmulatorConnectionDetails.class, () -> new FirebaseEmulatorConnectionDetails() {
+                    @Override
+                    public String getAuthHost() {
+                        return authHost;
+                    }
+
+                    @Override
+                    public String getDatabaseHost() {
+                        return "container-db:9000";
+                    }
+
+                    @Override
+                    public String getFirestoreHost() {
+                        return "container-firestore:8080";
+                    }
+                })
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=demo-project",
+                        "firebase.apps.default.db.url=https://demo-project-default-rtdb.firebaseio.com",
+                        "firebase.apps.default.emulator.firestore-host=localhost:8080",
+                        "firebase.apps.app1.name=app1",
+                        "firebase.apps.app1.project-id=demo-project"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    var defaultApp = context.getBean("defaultFirebaseApp", FirebaseApp.class);
+                    var app1 = context.getBean("app1FirebaseApp", FirebaseApp.class);
+                    assertThat(defaultApp.getOptions().getDatabaseUrl())
+                            .isEqualTo("http://container-db:9000/?ns=demo-project-default-rtdb");
+                    assertThat(ImplFirebaseTrampolines.getFirestoreOptions(defaultApp).getEmulatorHost())
+                            .isEqualTo("container-firestore:8080");
+                    assertThat(ImplFirebaseTrampolines.getFirestoreOptions(app1).getEmulatorHost())
+                            .isEqualTo("container-firestore:8080");
+                    assertThat(FirebaseProcessEnvironment.getenv("FIREBASE_AUTH_EMULATOR_HOST")).isEqualTo(authHost);
+                });
+
+        assertThat(FirebaseProcessEnvironment.getenv("FIREBASE_AUTH_EMULATOR_HOST")).isNotEqualTo(authHost);
+    }
+
+    @Test
+    void withoutEmulatorConnectionDetails_authEmulatorHostIsUntouched() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues("firebase.apps.default.project-id=demo-project")
+                .run(context -> assertThat(FirebaseProcessEnvironment.getenv("FIREBASE_AUTH_EMULATOR_HOST"))
+                        .isEqualTo(System.getenv("FIREBASE_AUTH_EMULATOR_HOST")));
+    }
+
+    @Test
+    void whenAdditionalServicesEnabled_thenDefaultBeansCreated() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.default.auth.tenant-manager.enabled=true",
+                        "firebase.apps.default.remote-config.enabled=true",
+                        "firebase.apps.default.project-management.enabled=true"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    var app = context.getBean(FirebaseApp.class);
+                    // the tenant manager does not require the FirebaseAuth bean
+                    assertThat(context).doesNotHaveBean(FirebaseAuth.class);
+                    assertThat(context.getBean(TenantManager.class))
+                            .isSameAs(FirebaseAuth.getInstance(app).getTenantManager());
+                    assertThat(context.getBean(FirebaseRemoteConfig.class))
+                            .isSameAs(FirebaseRemoteConfig.getInstance(app));
+                    assertThat(context.getBean(FirebaseProjectManagement.class))
+                            .isSameAs(FirebaseProjectManagement.getInstance(app));
+                });
+    }
+
+    @Test
+    void whenAdditionalServicesNotEnabled_thenNoDefaultBeans() {
+        new ApplicationContextRunner()
+                .withConfiguration(AutoConfigurations.of(FirebaseAutoConfiguration.class))
+                .withUserConfiguration(FirebaseTestConfiguration.class)
+                .withPropertyValues(
+                        "firebase.apps.default.project-id=default-project",
+                        "firebase.apps.default.auth.enabled=true",
+                        "firebase.apps.default.remote-config.enabled=false"
+                )
+                .run(context -> {
+                    assertThat(context).hasNotFailed();
+                    assertThat(context).hasSingleBean(FirebaseAuth.class);
+                    assertThat(context).doesNotHaveBean(TenantManager.class);
+                    assertThat(context).doesNotHaveBean(FirebaseRemoteConfig.class);
+                    assertThat(context).doesNotHaveBean(FirebaseProjectManagement.class);
                 });
     }
 }

@@ -10,8 +10,8 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### 🐛 Bug Fixes
 
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 ([5318801](https://github.com/justedlev/spring-boot-firebase-admin/commit/53188013ea2d16313588ff7cca8b9a187dc57501)), closes [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
-* use fully qualified [@lombok](https://github.com/lombok).Builder for Lombok 1.18.48 (2.x) ([b3dac40](https://github.com/justedlev/spring-boot-firebase-admin/commit/b3dac4065ded4511afa55ac177f9368ffb8fd0b1))
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 ([5318801](https://github.com/justedlev/spring-boot-firebase-admin/commit/53188013ea2d16313588ff7cca8b9a187dc57501)), closes [#125](https://github.com/justedlev/spring-boot-firebase-admin/issues/125)
+* use fully qualified `@lombok.Builder` for Lombok 1.18.48 (2.x) ([b3dac40](https://github.com/justedlev/spring-boot-firebase-admin/commit/b3dac4065ded4511afa55ac177f9368ffb8fd0b1))
 
 ## [2.0.5](https://github.com/justedlev/spring-boot-firebase-admin/compare/v2.0.4...v2.0.5) (2026-12-14)
 
@@ -95,7 +95,7 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### ♻️ Refactoring
 
-* add `[@lombok](https://github.com/lombok).Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
+* add `@lombok.Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
 * **config:** change primitive to wrapper ([30322bb](https://github.com/justedlev/spring-boot-firebase-admin/commit/30322bb75c27b041a919499fab2c96d04fa18811))
 * **config:** improve code ([570ae7f](https://github.com/justedlev/spring-boot-firebase-admin/commit/570ae7fd8f296ad1764b3802250f9a0e2adf5edd))
 * **config:** remove unused `io.github.justedlev.firebase.config.FirebaseConfigurationProperties#setDefaultApp` method ([000fcbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/000fcbecfce9424ebe8db84b43eb9bb28158b6ff))
@@ -162,7 +162,7 @@ This project uses **[Conventional Commits](https://www.conventionalcommits.org/)
 
 ### ♻️ Refactoring
 
-* add `[@lombok](https://github.com/lombok).Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
+* add `@lombok.Builder.Default` on fields ([8e048b1](https://github.com/justedlev/spring-boot-firebase-admin/commit/8e048b1f44c09d019672bace4fd3fbd9c82f8bca))
 * **config:** improve code ([570ae7f](https://github.com/justedlev/spring-boot-firebase-admin/commit/570ae7fd8f296ad1764b3802250f9a0e2adf5edd))
 * **config:** remove unused `io.github.justedlev.firebase.config.FirebaseConfigurationProperties#setDefaultApp` method ([000fcbe](https://github.com/justedlev/spring-boot-firebase-admin/commit/000fcbecfce9424ebe8db84b43eb9bb28158b6ff))
 * **config:** rename .imports ([1053e86](https://github.com/justedlev/spring-boot-firebase-admin/commit/1053e863c8b4f0e8abc1e58a445afa8bebca6190))
