@@ -18,14 +18,29 @@ It follows:
 
 ```text
 .
+├── docs                                  # user guides, linked from README.md
+│   └── assets                            # images
+├── emulator                              # security rules for the Firebase emulators
 ├── firebase-spring-boot
-└── firebase-spring-boot-starter
+├── firebase-spring-boot-starter
+├── firebase-spring-boot-testcontainers
+└── samples
+    └── firebase-spring-boot-sample
 ```
 
 ### Modules
 
-* **autoconfigure** → core logic and configuration
-* **starter** → dependency entrypoint
+* **firebase-spring-boot** → core logic and auto-configuration
+* **firebase-spring-boot-starter** → dependency entrypoint
+* **firebase-spring-boot-testcontainers** → Testcontainers `@ServiceConnection` support and integration tests
+* **firebase-spring-boot-sample** → runnable sample application, never published
+
+### Documentation
+
+* `README.md` covers the overview, installation and quick start; put detailed guides in `docs/`
+* List a new guide in the README's documentation table
+* A page that shows the project version needs `x-release-please` markers and an entry in `extra-files` of
+  `.github/release-please-config.json`
 
 ## 🧑‍💻 Development Guidelines
 
