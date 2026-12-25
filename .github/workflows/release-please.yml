@@ -9,26 +9,20 @@ on:
     types: [ created ]
   workflow_dispatch:
 
-# release-please acts as the justedlev[bot] GitHub App, so its release PRs can be approved by the code owner
-# and the releases it publishes trigger other workflows (sonatype-deploy.yml); GITHUB_TOKEN only checks out
+# release-please acts as github-actions[bot], so its release PRs can be approved by the code owner. This needs
+# "Allow GitHub Actions to create and approve pull requests" in the repository's Actions settings
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+  issues: write
+  # Required to start sonatype-deploy.yml
+  actions: write
 
 jobs:
   release:
     name: Create Release
     runs-on: ubuntu-latest
     steps:
-      - id: app-token
-        name: Create GitHub App token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
-
       - id: checkout
         name: Checkout code
         uses: actions/checkout@v7
@@ -37,6 +31,15 @@ jobs:
         name: Run release-please
         uses: googleapis/release-please-action@v5
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
+
+      # Releases created with GITHUB_TOKEN do not trigger other workflows, except through workflow_dispatch
+      - id: publish
+        name: Start publishing to Sonatype
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        run: gh workflow run sonatype-deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG_NAME"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.release.outputs.tag_name }}
